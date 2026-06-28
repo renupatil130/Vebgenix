@@ -17,73 +17,35 @@ const TechStack = () => {
   };
 
   return (
-    <section className="section-container">
-      <div className="grid-2">
+    <section style={{ padding: '60px 80px', maxWidth: '1440px', margin: '0 auto', width: '100%' }}>
+      <div>
         <motion.div 
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="sticky-header"
+          style={{ maxWidth: '800px', margin: '0 auto', textAlign: 'center', marginBottom: '40px' }}
         >
           <span className="label-text">Industries We Serve</span>
           <h2 className="section-heading gradient-text" style={{ marginBottom: '24px' }}>Sector Experience</h2>
-          <p className="section-subheading" style={{ marginBottom: '40px' }}>We work with businesses across multiple verticals. Our team has delivered systems in every sector — each requiring domain-specific thinking alongside technical execution.</p>
-          
-          <div className="tech-industries-grid">
-            {industries.map((ind, idx) => (
-              <motion.div 
-                key={idx} 
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: idx * 0.1 }}
-                whileHover={{ scale: 1.05, x: 10, backgroundColor: 'var(--glass-hover-bg)' }}
-                className="glass-card" 
-                style={{ display: 'flex', gap: '16px', alignItems: 'center', padding: '24px', borderRadius: '16px' }}
-              >
-                <span className="number-accent" style={{ margin: 0 }}>0{idx + 1}</span>
-                <span style={{ fontSize: '15px', fontWeight: '500', color: 'var(--text-color)' }}>{ind}</span>
-              </motion.div>
-            ))}
-          </div>
+          <p className="section-subheading" style={{ margin: '0 auto' }}>We work with businesses across multiple verticals. Our team has delivered systems in every sector — each requiring domain-specific thinking alongside technical execution.</p>
         </motion.div>
-        
-        <motion.div 
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
-          <span className="label-text">Technical Capabilities</span>
-          <h2 className="section-heading gradient-text" style={{ marginBottom: '24px' }}>The Stack Behind Every Build</h2>
-          <p className="section-subheading" style={{ marginBottom: '40px' }}>We build exclusively with actively maintained, production-proven technologies. Our stack is chosen for performance, longevity, and developer availability — so your system is supportable by any competent team.</p>
           
-          <motion.div 
-            className="glass-card tech-stack-card" 
-            whileHover={{ scale: 1.01 }}
-          >
-            {Object.entries(stack).map(([category, items], idx) => (
-              <motion.div 
-                key={category} 
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ delay: idx * 0.1 }}
-                style={{ paddingBottom: '24px', borderBottom: idx !== Object.entries(stack).length - 1 ? '1px solid var(--glass-border)' : 'none' }}
-              >
-                <h4 style={{ fontSize: '14px', fontWeight: '600', color: 'var(--subheading-color)', marginBottom: '16px', letterSpacing: '1px', textTransform: 'uppercase' }}>{category}</h4>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
-                  {items.map(item => (
-                    <motion.span 
-                      key={item} 
-                      whileHover={{ scale: 1.1, backgroundColor: 'var(--accent-color)', color: 'var(--bg-color)' }}
-                      className="tag-pill"
-                    >
-                      {item}
-                    </motion.span>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </motion.div>
+        <div className="tech-industries-grid">
+          {industries.map((ind, idx) => (
+            <motion.div 
+              key={idx} 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: idx * 0.1 }}
+              whileHover={{ scale: 1.05, y: -5, backgroundColor: 'var(--glass-hover-bg)' }}
+              className="glass-card" 
+              style={{ display: 'flex', gap: '16px', alignItems: 'center', padding: '24px', borderRadius: '16px' }}
+            >
+              <span className="number-accent" style={{ margin: 0 }}>0{idx + 1}</span>
+              <span style={{ fontSize: '15px', fontWeight: '500', color: 'var(--text-color)' }}>{ind}</span>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );

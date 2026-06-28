@@ -35,6 +35,7 @@ const HeroContent = () => {
       </motion.div>
       
       <motion.h1 className="hero-heading" variants={itemVariants}>
+        <span className="visually-hidden">The best website developer in Davangere, Chitradurga, and Shivamogga. The best software developers and app developers near me.</span>
         Build Smarter<br/>
         <span className="gradient-text">Digital Systems.</span>
       </motion.h1>

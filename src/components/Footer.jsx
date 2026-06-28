@@ -8,14 +8,17 @@ const Footer = () => {
         <h2 className="footer-cta-title" style={{ color: 'var(--text-color)' }}>Ready to Start?</h2>
         <p style={{ color: 'var(--subheading-color)', marginBottom: '32px' }}>Book a no-obligation discovery call. We will assess your requirements and outline a realistic plan.</p>
         <a href="#contact" style={{ display: 'inline-block', padding: '16px 32px', backgroundColor: 'var(--text-color)', color: 'var(--bg-color)', borderRadius: '30px', fontWeight: '500', textDecoration: 'none', fontSize: '16px' }}>Book a Consultation</a>
-        <div style={{ marginTop: '24px', color: 'var(--subheading-color)', fontSize: '14px' }}>contact@vebgenix.com</div>
+        <a href="mailto:contact@vebgenix.com" style={{ display: 'block', marginTop: '24px', color: 'var(--subheading-color)', fontSize: '14px', textDecoration: 'none' }}>contact@vebgenix.com</a>
       </div>
       
       <div className="grid-4 footer-links-grid">
         <div className="footer-brand-section">
           <div style={{ fontSize: '24px', fontWeight: '600', marginBottom: '24px', color: 'var(--text-color)' }}>Vebgenix</div>
-          <p style={{ color: 'var(--subheading-color)', lineHeight: '1.5', maxWidth: '400px', marginBottom: '24px' }}>
+          <p style={{ color: 'var(--subheading-color)', lineHeight: '1.5', maxWidth: '400px', marginBottom: '16px' }}>
             Custom software, ERP systems, dashboards, and digital products for businesses that need more than off-the-shelf solutions.
+          </p>
+          <p style={{ color: 'var(--subheading-color)', lineHeight: '1.5', maxWidth: '400px', marginBottom: '24px', fontSize: '14px' }}>
+            Proudly recognized as the best website, software, and app developers serving Davangere, Chitradurga, Shivamogga, and surrounding regions.
           </p>
           <div style={{ color: 'var(--text-color)', fontWeight: '500' }}>Build Smarter Digital Systems.</div>
         </div>

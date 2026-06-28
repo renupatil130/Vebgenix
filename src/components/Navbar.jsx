@@ -28,7 +28,7 @@ const Navbar = ({ theme, toggleTheme }) => {
   return (
     <nav className={`navbar ${isOpen ? 'is-open' : ''}`}>
       <div className="navbar-left">
-        <div className="logo" onClick={(e) => { window.scrollTo({ top: 0, behavior: 'smooth' }); setIsOpen(false); }}>Vebgenix</div>
+        <a href="/" className="logo" onClick={(e) => { window.scrollTo({ top: 0, behavior: 'smooth' }); setIsOpen(false); }} style={{ textDecoration: 'none' }}>Vebgenix</a>
         <div className={`nav-links ${isOpen ? 'mobile-visible' : ''}`}>
           <a href="#about" className="nav-link" onClick={(e) => scrollToSection(e, 'about')}>About</a>
           <a href="#services" className="nav-link" onClick={(e) => scrollToSection(e, 'services')}>Services</a>
@@ -38,13 +38,13 @@ const Navbar = ({ theme, toggleTheme }) => {
         </div>
       </div>
       <div className="navbar-right">
-        <div className={`theme-switch ${theme}`} onClick={toggleTheme} aria-label="Toggle Theme">
+        <div className={`theme-switch ${theme}`} onClick={toggleTheme} aria-label="Toggle Theme" role="button" tabIndex={0}>
           <div className="theme-switch-handle"></div>
         </div>
         <div className="cta-hide-mobile">
           <Button variant="navbar" href="#contact" onClick={(e) => scrollToSection(e, 'contact')}>Book a Consultation</Button>
         </div>
-        <div className="hamburger" onClick={() => setIsOpen(!isOpen)}>
+        <div className="hamburger" onClick={() => setIsOpen(!isOpen)} role="button" aria-label="Toggle Menu" aria-expanded={isOpen} tabIndex={0}>
           <span></span>
           <span></span>
           <span></span>

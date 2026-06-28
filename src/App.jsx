@@ -29,13 +29,23 @@ function App() {
   };
 
   useEffect(() => {
+    let animationFrameId;
+
     const handleMouseMove = (e) => {
-      document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
-      document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
+      
+      animationFrameId = requestAnimationFrame(() => {
+        document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
+        document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
+      });
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
+    };
   }, []);
 
   return (
@@ -48,7 +58,7 @@ function App() {
         </video>
         <div className="bg-overlay"></div>
       </div>
-      <div className="content-wrapper" style={{ position: 'relative', zIndex: 1 }}>
+      <main className="content-wrapper" style={{ position: 'relative', zIndex: 1 }}>
         <Hero />
         <Stats />
         <About />
@@ -62,7 +72,7 @@ function App() {
         <FAQ />
         <Contact />
         <Footer />
-      </div>
+      </main>
     </div>
   );
 }
