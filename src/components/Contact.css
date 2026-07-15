@@ -19,22 +19,49 @@
 .contact-info-item {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 32px;
 }
 
 .contact-info-title {
   display: block;
-  font-size: 12px;
+  font-size: 11px;
   color: var(--subheading-color);
   text-transform: uppercase;
   letter-spacing: 2px;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
+}
+
+.contact-info-link {
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .contact-info-value {
   font-size: 24px;
-  fontWeight: 500;
+  font-weight: 500;
   color: var(--text-color);
+  transition: color 0.3s ease;
+}
+
+.contact-info-link:hover {
+  transform: translateX(6px);
+}
+
+.contact-info-link:hover .contact-info-value {
+  color: var(--accent-color);
+  opacity: 0.85;
+}
+
+.whatsapp-link .whatsapp-icon {
+  color: #25D366;
+  opacity: 0.8;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+}
+
+.whatsapp-link:hover .whatsapp-icon {
+  transform: scale(1.2) rotate(15deg);
+  opacity: 1;
 }
 
 .contact-meta-grid {

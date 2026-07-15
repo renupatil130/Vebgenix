@@ -46,11 +46,32 @@ const Contact = () => {
           <div className="contact-info-item">
             <div>
               <span className="contact-info-title">Email</span>
-              <div className="contact-info-value">contact@vebgenix.com</div>
+              <a href="mailto:contact@vebgenix.com" className="contact-info-link">
+                <div className="contact-info-value">contact@vebgenix.com</div>
+              </a>
+            </div>
+            <div>
+              <span className="contact-info-title">Phone</span>
+              <a href="tel:+918217315239" className="contact-info-link">
+                <div className="contact-info-value">+91 82173 15239</div>
+              </a>
+            </div>
+            <div>
+              <span className="contact-info-title">WhatsApp</span>
+              <a href="https://wa.me/918217315239" target="_blank" rel="noopener noreferrer" className="contact-info-link whatsapp-link">
+                <div className="contact-info-value" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <span>+91 82173 15239</span>
+                  <svg className="whatsapp-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.96 9.96 0 0 0 1.333 4.993L2 22l5.13-1.347a9.922 9.922 0 0 0 4.877 1.28c5.508 0 9.99-4.478 9.99-9.986 0-2.67-1.037-5.18-2.92-7.062A9.925 9.925 0 0 0 12.012 2zm5.726 14.124c-.252.712-1.461 1.305-2.014 1.386-.485.071-1.116.128-3.238-.752-2.714-1.124-4.46-3.888-4.595-4.068-.136-.18-1.093-1.455-1.093-2.776 0-1.321.688-1.97.933-2.228.244-.258.533-.324.71-.324h.505c.162 0 .38-.061.595.463.22.535.75 1.824.815 1.955.066.13.11.284.022.463-.088.18-.133.292-.266.447-.134.155-.28.347-.399.466-.133.13-.272.273-.117.538.155.263.689 1.135 1.477 1.834.982.873 1.81 1.144 2.065 1.272.253.13.402.109.55-.062.15-.17.643-.75.815-.99.172-.24.343-.2.58-.112.235.088 1.492.702 1.75.83.257.13.428.196.49.303.061.108.061.622-.191 1.334z"/>
+                  </svg>
+                </div>
+              </a>
             </div>
             <div>
               <span className="contact-info-title">Website</span>
-              <div className="contact-info-value">vebgenix.com</div>
+              <a href="https://vebgenix.com" target="_blank" rel="noopener noreferrer" className="contact-info-link">
+                <div className="contact-info-value">vebgenix.com</div>
+              </a>
             </div>
             <div className="contact-meta-grid">
               <div>
