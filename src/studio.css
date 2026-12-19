@@ -808,3 +808,12 @@
     padding: 20px 16px;
   }
 }
+.service-page-link {
+  margin-left: 24px;
+  color: var(--subheading-color);
+}
+@media (max-width: 560px) {
+  .service-page-link {
+    margin: -8px 0 24px;
+  }
+}
