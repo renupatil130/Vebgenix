@@ -1,78 +1,79 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { Arrow } from './Arrow';
+import TextDecode from './TextDecode';
+import { ChevronDown } from 'lucide-react';
+import { services } from '../services';
 
-const Services = () => {
-  const services = [
-    { num: '01', category: 'Core', title: 'Custom Web Development', desc: 'Fully bespoke web applications engineered from the ground up — no templates, no shortcuts. Built for performance, security, and long-term maintainability.', outcome: 'Launch faster with a system built exactly to your specifications.' },
-    { num: '02', category: 'Enterprise', title: 'ERP & Business Systems', desc: 'End-to-end enterprise resource planning systems that unify your operations — inventory, finance, HR, procurement — in a single coherent platform.', outcome: 'Eliminate silos. Run your entire business from one dashboard.' },
-    { num: '03', category: 'Automation', title: 'CRM & Workflow Automation', desc: 'Custom CRM platforms and automated workflows that reduce manual overhead, accelerate sales cycles, and give your team full visibility into every deal.', outcome: 'Close more deals with less effort and zero dropped leads.' },
-    { num: '04', category: 'Design', title: 'UI/UX Design', desc: 'Interface design that is both visually compelling and ruthlessly functional. We design systems, not just screens — built to scale with your product.', outcome: 'Interfaces your users understand on the first click.' },
-    { num: '05', category: 'Commerce', title: 'E-Commerce Development', desc: 'High-converting online stores with custom product logic, payment integration, inventory management, and performance-optimized storefronts.', outcome: 'A store built to convert, not just to display.' },
-    { num: '06', category: 'Intelligence', title: 'Admin Dashboards', desc: 'Data-rich control panels and internal tooling that give decision-makers real-time insight into operations, performance metrics, and system health.', outcome: 'Turn raw data into decisions your leadership can act on.' },
-    { num: '07', category: 'Integration', title: 'API Integration', desc: 'Seamlessly connect your tech stack — payment gateways, logistics APIs, third-party platforms, data pipelines — into a unified, reliable system.', outcome: 'Systems that talk to each other, not around each other.' },
-    { num: '08', category: 'Ongoing', title: 'Maintenance & Support', desc: 'Dedicated post-launch support, security monitoring, performance optimisation, and feature development as your business evolves.', outcome: 'A long-term technical partner, not a one-off vendor.' }
-  ];
-
+function ServiceArt({ index }) {
   return (
-    <section id="services" className="section-container" style={{ backgroundColor: 'transparent' }}>
-      <motion.span 
-        initial={{ opacity: 0, x: -20 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        className="label-text"
-      >
-        What We Do
-      </motion.span>
-      <motion.h2 
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2 }}
-        className="section-heading gradient-text"
-      >
-        Core Services
-      </motion.h2>
-      <motion.p 
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.3 }}
-        className="section-subheading"
-      >
-        Every engagement is scoped to your specific requirements. We do not sell packages — we build solutions.
-      </motion.p>
-      
-      <div className="grid-2">
-        {services.map((svc, idx) => (
-          <motion.div 
-            key={idx} 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: idx * 0.1 }}
-            whileHover={{ 
-              scale: 1.02,
-              rotateX: -5,
-              rotateY: 5,
-              translateZ: 20,
-              boxShadow: "0 20px 40px rgba(0,0,0,0.4)"
-            }}
-            style={{ transformStyle: 'preserve-3d' }}
-            className="glass-card"
-          >
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', transform: 'translateZ(30px)' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span className="number-accent">{svc.num}</span>
-                <span style={{ fontSize: '13px', color: 'var(--subheading-color)', textTransform: 'uppercase', letterSpacing: '1px' }}>{svc.category}</span>
+    <svg className="service-art" viewBox="0 0 360 240" fill="none" aria-hidden="true" key={index}>
+      <g>
+        {Array.from({ length: 32 }, (_, i) => {
+          const angle = (i - 16) * (3.6 + index);
+          return (
+            <rect
+              key={i}
+              x={115 - i * 1.75}
+              y={50 + i * 0.5}
+              width={130 + i * 1.6}
+              height={132 - i * 1.35}
+              rx={index % 2 ? 58 : 11}
+              transform={'rotate(' + angle + ' 180 120)'}
+              stroke="currentColor"
+              opacity={0.25 + i * 0.023}
+              style={{ animationDelay: i * 22 + 'ms' }}
+            />
+          );
+        })}
+      </g>
+    </svg>
+  );
+}
+
+export default function Services({ onChoose, selected, setSelected, animate }) {
+  return (
+    <section id="services" className="section-container services">
+      <div className="service-intro">
+        <span className="label-text">Services</span>
+        <TextDecode text={'What we\ndo.'} />
+        <p className="section-subheading">
+          Launch a brand, build a website or reach more customers. Choose a service to see what
+          we can deliver and start a conversation with our team.
+        </p>
+        <ServiceArt index={Math.max(0, services.findIndex(({ type }) => type === selected))} />
+      </div>
+      <div className="service-list" data-animate={animate}>
+        {services.map(({ title, description, type, icon: Icon, deliverables, action }, i) => {
+          const open = selected === type;
+          return (
+            <article className="service reveal" data-open={open} key={type} style={{ '--order': i }}>
+              <h3>
+                <button
+                  id={'service-' + type}
+                  type="button"
+                  onClick={() => setSelected(open ? null : type)}
+                  aria-expanded={open}
+                  aria-controls={'info-' + type}
+                >
+                  <Icon className="service-symbol" size={23} strokeWidth={1.6} aria-hidden="true" />
+                  <TextDecode as="span" text={title} className="service-title" />
+                  <ChevronDown className="disclosure-icon" aria-hidden="true" />
+                </button>
+              </h3>
+              <div className="expand" id={'info-' + type} inert={!open}>
+                <div>
+                  <p>{description}</p>
+                  <ul className="service-outputs">
+                    {deliverables.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                  <a href="#contact" onClick={() => onChoose(type)} className="service-link">
+                    {action} <Arrow diagonal />
+                  </a>
+                </div>
               </div>
-              <h3 className="card-title">{svc.title}</h3>
-              <p style={{ color: 'var(--subheading-color)', lineHeight: '1.6', flex: 1, fontSize: '15px' }}>{svc.desc}</p>
-              <div style={{ backgroundColor: 'var(--label-bg)', padding: '20px', borderRadius: '12px', border: '1px solid var(--label-border)', borderLeft: '3px solid var(--accent-color)' }}>
-                <span style={{ display: 'block', fontSize: '11px', color: 'var(--subheading-color)', textTransform: 'uppercase', marginBottom: '6px', letterSpacing: '1px' }}>Outcome</span>
-                <span style={{ fontSize: '15px', fontWeight: '500', color: 'var(--text-color)' }}>{svc.outcome}</span>
-              </div>
-            </div>
-          </motion.div>
-        ))}
+            </article>
+          );
+        })}
       </div>
     </section>
   );
-};
-
-export default Services;
+}

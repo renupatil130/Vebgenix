@@ -1,57 +1,153 @@
-import React, { useState } from 'react';
-import Button from './Button';
+import { useEffect, useRef, useState } from 'react';
+import { Arrow } from './Arrow';
+import { ChevronDown } from 'lucide-react';
+import { services } from '../services';
 import './Navbar.css';
 
-const Navbar = ({ theme, toggleTheme }) => {
-  const [isOpen, setIsOpen] = useState(false);
+const links = ['Work', 'Apps', 'Stack', 'About', 'Build', 'Process', 'FAQ'];
 
-  const scrollToSection = (e, id) => {
-    e.preventDefault();
-    setIsOpen(false);
-    const element = document.getElementById(id);
-    if (element) {
-      const offset = 100;
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-      
-      window.history.pushState(null, null, `#${id}`);
-    }
+export default function Navbar({ theme, toggleTheme, onExplore }) {
+  const [open, setOpen] = useState(false);
+  const [showServices, setShowServices] = useState(false);
+  const servicesButton = useRef(null);
+  const toggle = useRef(null);
+  const close = () => {
+    setOpen(false);
+    setShowServices(false);
   };
 
-  return (
-    <nav className={`navbar ${isOpen ? 'is-open' : ''}`}>
-      <div className="navbar-left">
-        <a href="/" className="logo" onClick={(e) => { window.scrollTo({ top: 0, behavior: 'smooth' }); setIsOpen(false); }} style={{ textDecoration: 'none' }}>Vebgenix</a>
-        <div className={`nav-links ${isOpen ? 'mobile-visible' : ''}`}>
-          <a href="#about" className="nav-link" onClick={(e) => scrollToSection(e, 'about')}>About</a>
-          <a href="#services" className="nav-link" onClick={(e) => scrollToSection(e, 'services')}>Services</a>
-          <a href="#work" className="nav-link" onClick={(e) => scrollToSection(e, 'work')}>Work</a>
-          <a href="#process" className="nav-link" onClick={(e) => scrollToSection(e, 'process')}>Process</a>
-          <a href="#contact" className="nav-link" onClick={(e) => scrollToSection(e, 'contact')}>Contact</a>
-        </div>
-      </div>
-      <div className="navbar-right">
-        <div className={`theme-switch ${theme}`} onClick={toggleTheme} aria-label="Toggle Theme" role="button" tabIndex={0}>
-          <div className="theme-switch-handle"></div>
-        </div>
-        <div className="cta-hide-mobile">
-          <Button variant="navbar" href="#contact" onClick={(e) => scrollToSection(e, 'contact')}>Book a Consultation</Button>
-        </div>
-        <div className="hamburger" onClick={() => setIsOpen(!isOpen)} role="button" aria-label="Toggle Menu" aria-expanded={isOpen} tabIndex={0}>
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-      </div>
-    </nav>
-  );
-};
+  useEffect(() => {
+    if (open) servicesButton.current.focus({ preventScroll: true });
+  }, [open]);
 
-export default Navbar;
+  useEffect(() => {
+    if (!open && !showServices) return;
+    const firstLink = servicesButton.current;
+    const handleKey = (event) => {
+      if (event.key === 'Escape') {
+        if (showServices) {
+          setShowServices(false);
+          firstLink.focus();
+        } else {
+          close();
+          toggle.current.focus();
+        }
+      } else if (open && event.key === 'Tab') {
+        if (event.shiftKey && document.activeElement === firstLink) {
+          event.preventDefault();
+          toggle.current.focus();
+        } else if (!event.shiftKey && document.activeElement === toggle.current) {
+          event.preventDefault();
+          firstLink.focus();
+        }
+      }
+    };
+    const outside = (event) => {
+      if (!event.target.closest('.navbar')) close();
+      else if (!event.target.closest('.nav-services')) setShowServices(false);
+    };
+    const desktop = window.matchMedia('(min-width:861px)');
+    desktop.addEventListener('change', close);
+    document.addEventListener('keydown', handleKey);
+    document.addEventListener('pointerdown', outside);
+    return () => {
+      desktop.removeEventListener('change', close);
+      document.removeEventListener('keydown', handleKey);
+      document.removeEventListener('pointerdown', outside);
+    };
+  }, [open, showServices]);
+
+  return (
+    <header
+      className={'navbar' + (open ? ' is-open' : '')}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) close();
+      }}
+    >
+      <div className="nav-frame">
+        <a href="#home" className="logo" onClick={close}>
+          <img src="/logo.png" alt="" width="44" height="44" />
+          Vebgenix
+        </a>
+        <nav id="site-links" aria-label="Main" className="nav-links">
+          <div className="nav-services" onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setShowServices(false);
+          }}>
+            <button
+              type="button"
+              ref={servicesButton}
+              aria-expanded={showServices}
+              aria-controls="services-panel"
+              onClick={() => setShowServices(!showServices)}
+            >
+              Services <ChevronDown size={16} aria-hidden="true" />
+            </button>
+            <div id="services-panel" hidden={!showServices} className="services-panel">
+              {services.map(({ type, title, icon: Icon, summary }) => (
+                <a key={type} href={'#service-' + type} onClick={(event) => {
+                  onExplore(event, type);
+                  close();
+                }}>
+                  <Icon size={21} strokeWidth={1.65} aria-hidden="true" />
+                  <span>{title}<small>{summary}</small></span>
+                </a>
+              ))}
+              <a className="nav-all-services" href="#services" onClick={close}>
+                Explore all services <Arrow />
+              </a>
+            </div>
+          </div>
+          {links.map((item) => (
+            <a href={'#' + item.toLowerCase()} key={item} onClick={close}>
+              {item}
+            </a>
+          ))}
+        </nav>
+        <div className="nav-actions">
+          <button
+            className="theme-switch"
+            type="button"
+            onClick={toggleTheme}
+            aria-label="Use light theme"
+            aria-pressed={theme === 'light'}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="21"
+              height="21"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              {theme === 'dark' ? (
+                <>
+                  <circle cx="12" cy="12" r="4.2" />
+                  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+                </>
+              ) : (
+                <path d="M21 14A9 9 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z" />
+              )}
+            </svg>
+          </button>
+          <a href="#contact" onClick={close} className="nav-cta">
+            Let's talk <Arrow diagonal />
+          </a>
+          <button
+            ref={toggle}
+            type="button"
+            className="hamburger"
+            onClick={() => open ? close() : setOpen(true)}
+            aria-controls="site-links"
+            aria-expanded={open}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+          >
+            <span />
+            <span />
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}

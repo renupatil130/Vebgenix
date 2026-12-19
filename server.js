@@ -1,67 +1,60 @@
 import express from 'express';
 import nodemailer from 'nodemailer';
 import cors from 'cors';
-import dotenv from 'dotenv';
-
-dotenv.config();
+import 'dotenv/config';
+import process from 'node:process';
+import { validateEnquiry, projectTypes } from './src/enquiry.js';
 
 const app = express();
-const PORT = process.env.PORT || 3001;
+const env = process.env;
+const port = Number(env.PORT || 3001);
+app.disable('x-powered-by');
+if (env.FRONTEND_ORIGIN) app.use(cors({ origin: env.FRONTEND_ORIGIN, methods: ['POST'] }));
+app.use(express.json({ limit: '32kb' }));
 
-// Middleware
-app.use(cors());
-app.use(express.json());
+const configured = ['SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_PASS', 'RECEIVER_EMAIL'].every(
+  (key) => env[key],
+);
+const transport =
+  configured &&
+  nodemailer.createTransport({
+    host: env.SMTP_HOST,
+    port: Number(env.SMTP_PORT),
+    secure: env.SMTP_SECURE === 'true',
+    auth: { user: env.SMTP_USER, pass: env.SMTP_PASS },
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000,
+    disableFileAccess: true,
+    disableUrlAccess: true,
+  });
 
-// SMTP Transporter setup
-const transporter = nodemailer.createTransport({
-  host: process.env.SMTP_HOST,
-  port: process.env.SMTP_PORT,
-  secure: process.env.SMTP_SECURE === 'true', // true for 465, false for other ports
-  auth: {
-    user: process.env.SMTP_USER,
-    pass: process.env.SMTP_PASS,
-  },
-});
-
-// Verify SMTP connection on startup
-transporter.verify((error, success) => {
-  if (error) {
-    console.error("SMTP Configuration Error:", error);
-  } else {
-    console.log("SMTP Server is ready to take our messages");
-  }
-});
-
-// API endpoint to handle form submission
 app.post('/api/contact', async (req, res) => {
+  const fields = req.body ?? {};
+  const errors = validateEnquiry(fields);
+  if (Object.keys(errors).length) return res.status(400).json({ success: false, errors });
+  if (!transport) return res.status(503).json({ success: false, message: 'Email is unavailable.' });
+  const { name, email, company, type, details } = fields;
   try {
-    const { name, email, company, type, details } = req.body;
-
-    const mailOptions = {
-      from: `"${name}" <${process.env.SMTP_USER}>`, // Use authenticated user as sender to avoid spam filters
-      replyTo: email, // Set the client's email as the reply-to
-      to: process.env.RECEIVER_EMAIL, // Where you want to receive the enquiries
-      subject: `New Project Enquiry from ${name}`,
-      text: `
-Name: ${name}
-Email: ${email}
-Company: ${company || 'N/A'}
-Project Type: ${type || 'N/A'}
-
-Project Details:
-${details}
-      `,
-    };
-
-    const info = await transporter.sendMail(mailOptions);
-    console.log("Message sent: %s", info.messageId);
-    res.status(200).json({ success: true, message: "Enquiry sent successfully!" });
-  } catch (error) {
-    console.error("Error sending email:", error);
-    res.status(500).json({ success: false, message: "Failed to send email." });
+    const result = await transport.sendMail({
+      from: { name: 'Vebgenix', address: env.SMTP_USER },
+      replyTo: { name: name.trim(), address: email.trim() },
+      to: env.RECEIVER_EMAIL,
+      subject: 'Project enquiry from ' + name.trim(),
+      text: [
+        'Name: ' + name,
+        'Email: ' + email,
+        'Company: ' + (company || 'Not provided'),
+        'Service: ' + (projectTypes[type] || 'Not selected'),
+        '',
+        details.trim(),
+      ].join('\n'),
+    });
+    if (!result.accepted?.length) throw new Error('No recipients accepted');
+    res.json({ success: true });
+  } catch {
+    res.status(502).json({ success: false, message: 'Unable to send enquiry.' });
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`Backend server running on http://localhost:${PORT}`);
-});
+app.listen(port, env.API_HOST || undefined, () => console.log('Enquiry API listening on port ' + port));

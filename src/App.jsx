@@ -1,79 +1,113 @@
-import React, { useEffect } from 'react';
+import { useLayoutEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { MotionConfig, useScroll, motion } from 'framer-motion';
 import Hero from './components/Hero';
 import Stats from './components/Stats';
 import About from './components/About';
 import Services from './components/Services';
 import Deliverables from './components/Deliverables';
-import WhyVebgenix from './components/WhyVebgenix';
 import Process from './components/Process';
 import CaseStudies from './components/CaseStudies';
+import ProductFilm from './components/ProductFilm';
+import AppCatalogue from './components/AppCatalogue';
 import TechStack from './components/TechStack';
-import Testimonials from './components/Testimonials';
 import FAQ from './components/FAQ';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import Navbar from './components/Navbar';
-import Scene3D from './components/Scene3D';
 import useReveal from './hooks/useReveal';
+import { services } from './services';
+
+function linkedService() {
+  return services.find(({ type }) => window.location.hash === '#service-' + type)?.type;
+}
 
 function App() {
-  const [theme, setTheme] = React.useState('dark');
+  const [theme, setTheme] = useState('dark');
+  const [paused, setPaused] = useState(false);
+  const [service, setService] = useState('');
+  const [expanded, setExpanded] = useState(() => ({
+    type: linkedService() ?? services[0].type,
+    animate: false,
+  }));
+  const [brief, setBrief] = useState('');
+  const { scrollYProgress } = useScroll();
   useReveal();
 
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
+  function togglePause() {
+    setPaused((prev) => !prev);
+  }
+
+  function prepareBrief(type, message) {
+    setService(type);
+    setBrief(message);
+  }
+
+  function exploreService(event, type) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    // Settle the accordion before the browser measures the anchor destination.
+    flushSync(() => setExpanded({ type, animate: false }));
+  }
+
+  useLayoutEffect(() => {
+    function followService() {
+      const type = linkedService();
+      if (type) setExpanded((prev) => prev.type === type ? prev : { type, animate: false });
+    }
+    window.addEventListener('hashchange', followService);
+    return () => window.removeEventListener('hashchange', followService);
+  }, []);
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = theme;
   }, [theme]);
 
-  const toggleTheme = () => {
-    setTheme(prev => prev === 'dark' ? 'light' : 'dark');
-  };
-
-  useEffect(() => {
-    let animationFrameId;
-
-    const handleMouseMove = (e) => {
-      if (animationFrameId) cancelAnimationFrame(animationFrameId);
-      
-      animationFrameId = requestAnimationFrame(() => {
-        document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
-        document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
-      });
-    };
-
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      if (animationFrameId) cancelAnimationFrame(animationFrameId);
-    };
+  useLayoutEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (!target || target.id === 'home') return;
+    // A fresh visit can resolve the fragment before React has rendered the sections.
+    const frame = requestAnimationFrame(() => target.scrollIntoView({ behavior: 'instant' }));
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   return (
-    <div className="app">
-      <Navbar theme={theme} toggleTheme={toggleTheme} />
-      <Scene3D theme={theme} />
-      <div className="fixed-background" style={{ zIndex: -1 }}>
-        <video className="bg-video" autoPlay loop muted playsInline>
-          <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260217_030345_246c0224-10a4-422c-b324-070b7c0eceda.mp4" type="video/mp4" />
-        </video>
-        <div className="bg-overlay"></div>
+    <MotionConfig reducedMotion={paused ? 'always' : 'user'}>
+      <div className="app" data-paused={paused}>
+        <a className="skip-link" href="#services">
+          Skip to services
+        </a>
+        <Navbar
+          onExplore={exploreService}
+          theme={theme}
+          toggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+        />
+        <motion.div className="page-progress" style={{ scaleX: scrollYProgress }} />
+        <main>
+          <Hero
+            paused={paused}
+            onExplore={exploreService}
+            togglePause={togglePause}
+          />
+          <Stats />
+          <Services
+            selected={expanded.type}
+            animate={expanded.animate}
+            setSelected={(type) => setExpanded({ type, animate: true })}
+            onChoose={setService}
+          />
+          <ProductFilm onBrief={prepareBrief} />
+          <AppCatalogue onBrief={prepareBrief} />
+          <CaseStudies />
+          <TechStack />
+          <About />
+          <Deliverables onBuild={prepareBrief} />
+          <Process />
+          <FAQ />
+          <Contact service={service} onChoose={setService} brief={brief} setBrief={setBrief} />
+        </main>
+        <Footer onExplore={exploreService} paused={paused} togglePause={togglePause} />
       </div>
-      <main className="content-wrapper" style={{ position: 'relative', zIndex: 1 }}>
-        <Hero />
-        <Stats />
-        <About />
-        <Services />
-        <Deliverables />
-        <WhyVebgenix />
-        <Process />
-        <CaseStudies />
-        <TechStack />
-        <Testimonials />
-        <FAQ />
-        <Contact />
-        <Footer />
-      </main>
-    </div>
+    </MotionConfig>
   );
 }
 

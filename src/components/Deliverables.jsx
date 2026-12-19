@@ -1,69 +1,72 @@
-import React from 'react';
+import { useState } from 'react';
+import { plans, projectBrief } from '../projectPlans';
+import TextDecode from './TextDecode';
+import { Arrow } from './Arrow';
+import Workflow from './Workflow';
+import Dropdown from './Dropdown';
 
-const Deliverables = () => {
-  const systems = [
-    {
-      category: 'ERP',
-      title: 'Enterprise Resource Planning',
-      desc: 'Multi-module ERP systems for manufacturing, logistics, and service businesses that need to manage complex operations at scale.',
-      tags: ['Inventory & Stock', 'Finance & Accounting', 'HR & Payroll', 'Procurement', 'Reporting']
-    },
-    {
-      category: 'Dashboard',
-      title: 'Analytics & Admin Dashboards',
-      desc: 'Operational intelligence dashboards that surface KPIs, automate reports, and give managers direct control over business data.',
-      tags: ['Real-Time Metrics', 'Custom Reports', 'Role-Based Access', 'Data Exports', 'API-Connected']
-    },
-    {
-      category: 'Platform',
-      title: 'Web Portals & Platforms',
-      desc: 'Customer portals, vendor platforms, staff intranets, and multi-tenant SaaS applications with modular architecture.',
-      tags: ['Multi-Role Auth', 'Custom Workflows', 'File Management', 'Notifications', 'Audit Logs']
-    },
-    {
-      category: 'Commerce',
-      title: 'E-Commerce & Marketplaces',
-      desc: 'Custom-built storefronts and marketplace platforms with product management, payment processing, and scalable catalog systems.',
-      tags: ['Product Catalog', 'Payment Gateway', 'Order Management', 'Discount Engine', 'Analytics']
-    },
-    {
-      category: 'Automation',
-      title: 'Workflow Automation Systems',
-      desc: 'Process automation for approvals, notifications, data sync, document generation, and scheduling — reducing manual work at every stage.',
-      tags: ['Trigger-Based Logic', 'Email & SMS', 'Document Templates', 'Integrations', 'Audit Trails']
-    },
-    {
-      category: 'Website',
-      title: 'Corporate Websites',
-      desc: 'Performance-first corporate and marketing websites built for speed, SEO, and conversion — designed to establish authority and generate leads.',
-      tags: ['CMS Integration', 'SEO Optimised', 'Fast Load Times', 'Lead Capture', 'Analytics']
-    }
-  ];
+function options(labels) {
+  return labels.map((label) => ({ value: label, label }));
+}
+
+const projects = options(plans.map(({ label }) => label));
+const icons = Object.fromEntries(plans.map(({ label, icon }) => [label, icon]));
+
+export default function Deliverables({ onBuild }) {
+  const [project, setProject] = useState(plans[0].label);
+  const [goalIndex, setGoalIndex] = useState(0);
+  const [targetIndex, setTargetIndex] = useState(0);
+  const plan = plans.find(({ label }) => label === project);
+  const goal = plan.goals[goalIndex];
+  const target = plan.targets[targetIndex];
+  const brief = projectBrief(plan, goal, target[0]);
+  const targets = plan.targets.map(([label]) => label);
 
   return (
-    <section className="section-container">
-      <span className="label-text reveal">What We Build</span>
-      <h2 className="section-heading gradient-text reveal delay-1">Digital Systems We Deliver</h2>
-      <p className="section-subheading reveal delay-2">Structured solution types with repeatable outcomes — each configured to your operations.</p>
-      
-      <div className="grid-2">
-        {systems.map((sys, idx) => (
-          <div key={idx} className={`glass-card tilt-3d reveal delay-${(idx % 4) + 1}`} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-            <span className="number-accent" style={{ alignSelf: 'flex-start' }}>{sys.category}</span>
-            <h3 className="card-title">{sys.title}</h3>
-            <p style={{ color: 'var(--subheading-color)', lineHeight: '1.6', fontSize: '15px', flex: 1 }}>{sys.desc}</p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '16px' }}>
-              {sys.tags.map((tag, i) => (
-                <span key={i} className="tag-pill">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-        ))}
+    <section id="build" className="section-container brief-builder">
+      <div className="section-intro">
+        <span className="label-text">Project planner</span>
+        <TextDecode text={'Build your\nproject brief.'} />
+        <p className="section-subheading">
+          Pick a service and a goal. Choose a deliverable or an integration, then edit your
+          draft before sending it to us.
+        </p>
+      </div>
+      <div className="planner reveal">
+        <div className="planner-options">
+          <Dropdown
+            label="What do you need?"
+            value={project}
+            onChange={(value) => {
+              setProject(value);
+              setGoalIndex(0);
+              setTargetIndex(0);
+            }}
+            options={projects}
+            icons={icons}
+          />
+          <Dropdown
+            label="What’s your goal?"
+            value={goal}
+            onChange={(value) => setGoalIndex(plan.goals.indexOf(value))}
+            options={options(plan.goals)}
+          />
+          <Dropdown
+            label={plan.prompt ?? 'Connect it to'}
+            value={target[0]}
+            onChange={(value) => setTargetIndex(targets.indexOf(value))}
+            options={options(targets)}
+            icons={Object.fromEntries(plan.targets)}
+          />
+        </div>
+        <div className="planner-preview">
+          <Workflow key={brief} plan={plan} goal={goal} target={target} />
+          <p aria-live="polite">{brief}</p>
+          <a href="#contact" className="action-solid" onClick={() => onBuild(plan.type, brief)}>
+            Use this brief <Arrow diagonal />
+          </a>
+        </div>
       </div>
     </section>
   );
-};
-
-export default Deliverables;
+}

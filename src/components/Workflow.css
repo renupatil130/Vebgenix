@@ -1,0 +1,177 @@
+.workflow {
+  container-type: inline-size;
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 52% 40%, #3c78d810, transparent 78%), var(--bg-color);
+  font-family: var(--mono);
+  text-align: center;
+  animation: arrive 0.45s both;
+}
+.route-nodes {
+  --size: clamp(42px, 10cqw, 82px);
+  display: grid;
+  grid-template-columns: var(--size) 1fr var(--size) 1fr var(--size);
+  gap: 1.5cqw;
+  align-items: center;
+  padding: clamp(60px, 11cqw, 86px) 9% 84px;
+}
+.endpoint,
+.route-hub {
+  position: relative;
+  width: var(--size);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.endpoint {
+  border: 1.5px solid var(--accent-color);
+  background: var(--bg-2);
+  border-radius: 50%;
+}
+.endpoint > svg {
+  width: 40%;
+  height: auto;
+  stroke-width: 1.7;
+}
+.destination {
+  border-color: var(--blue);
+}
+.destination i {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: -7%;
+  right: -6%;
+  width: 33%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--blue);
+  animation: delivered 4s ease-in-out infinite;
+}
+.destination i svg {
+  color: white;
+  width: 75%;
+  height: auto;
+  stroke-width: 3;
+}
+.route-nodes strong,
+.route-hub small,
+.route-line span {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: calc(100% + 12px);
+  font: 500 clamp(10px, 1.85cqw, 14px)/1.3 var(--mono);
+  width: 27cqw;
+}
+.route-hub > svg {
+  width: 110%;
+  max-width: none;
+  animation: relay-turn 12s linear infinite;
+}
+.route-hub strong {
+  text-transform: uppercase;
+  font: 650 clamp(10px, 1.95cqw, 15px) var(--sans);
+  letter-spacing: 0.19em;
+  padding-left: 0.19em;
+}
+.route-hub small,
+.workflow-note {
+  font: 400 clamp(9px, 1.5cqw, 11px)/1.4 var(--mono);
+  color: var(--accent-color);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.route-hub small {
+  top: calc(100% + 35px);
+  white-space: nowrap;
+  width: 39cqw;
+  display: flex;
+  justify-content: space-around;
+}
+.route-hub b {
+  font-weight: 400;
+}
+.route-line {
+  position: relative;
+  color: var(--subheading-color);
+}
+.route-line.outgoing {
+  color: var(--blue);
+}
+.route-line span {
+  top: auto;
+  bottom: calc(50% + var(--size) * 0.5 + 20px);
+  width: max-content;
+  color: var(--accent-color);
+  font-size: clamp(9px, 1.7cqw, 13px);
+}
+.route-line svg {
+  display: block;
+  width: 100%;
+  height: min(6cqw, 46px);
+  overflow: visible;
+}
+.route-line path {
+  vector-effect: non-scaling-stroke;
+}
+.route-line .signal {
+  animation: route-signal 2.3s linear infinite;
+}
+.outgoing .signal {
+  animation-delay: -1.1s;
+}
+.workflow-note {
+  color: var(--subheading-color);
+  padding: 0 6px 15px;
+}
+.workflow-note b {
+  color: var(--accent-color);
+}
+.workflow[data-visible='false'] .kinetic {
+  animation-play-state: paused;
+}
+@keyframes route-signal {
+  to {
+    stroke-dashoffset: -99;
+  }
+}
+@keyframes relay-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes delivered {
+  0%,
+  65%,
+  100% {
+    transform: scale(1);
+  }
+  77% {
+    transform: scale(1.17);
+  }
+}
+@container (max-width: 500px) {
+  .route-nodes {
+    padding: 55px 7% 78px;
+  }
+  .route-hub small {
+    top: calc(100% + 48px);
+    width: 60cqw;
+  }
+  .route-line span {
+    bottom: calc(50% + var(--size) * 0.5 + 14px);
+  }
+  .route-line:not(.outgoing) span {
+    left: 20%;
+  }
+  .outgoing span {
+    left: 80%;
+  }
+  .route-nodes strong {
+    overflow-wrap: anywhere;
+  }
+  .route-hub strong {
+    letter-spacing: 0.1em;
+  }
+}

@@ -1,16 +1,57 @@
-# React + Vite
+# Vebgenix
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The company website runs on React, Vite and an Express enquiry API. This is the main Vebgenix project. The menu, service orbit and project planner all lead to sections of the same page.
 
-Currently, two official plugins are available:
+## Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use Node.js 22.12+ or 24 and npm. Run these commands in the project folder.
 
-## React Compiler
+```sh
+npm ci
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Open the URL printed by Vite, typically http://localhost:5173. The dev server proxies /api to the local Express server at port 3001. The two processes can also run separately with `npm run dev:frontend` and `npm run dev:backend`.
 
-## Expanding the ESLint configuration
+## Share a preview
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Run these commands in the project folder after `npm ci`. Both options build a separate static preview in `dist-share/` and print a link. Keep the computer awake and the command running. Press Ctrl+C in its terminal to stop sharing. Restart the command after source changes.
+
+- **Same Wi-Fi** — Run `npm run share:lan`. If the PC has several private network addresses, choose the Wi-Fi IPv4 address with `npm run share:lan -- <IP>`. The server listens on that address on port 4173. Other devices need network access to that PC. Guest Wi-Fi isolation and Windows Firewall may block connections.
+- **Internet via ngrok** — Set `NGROK_AUTHTOKEN` in your shell or in the ignored `.env.local` file using [your own account token](https://dashboard.ngrok.com/get-started/your-authtoken). To use a particular ngrok address, set `NGROK_DOMAIN` to the assigned hostname without `https://` or a path. Run `npm run share` and copy the printed HTTPS URL. Anyone with the URL can open the preview. No global ngrok installation is required. Keep the token private and out of variables prefixed with `VITE_`.
+
+The preview serves public assets and the compiled site only. Its enquiry button opens an email draft in the visitor's mail app. The normal development and production builds use the enquiry API.
+
+## Enquiry delivery
+
+If port 3001 is occupied, set `PORT` in `.env` to an available port before starting the project. Both the API and the local Vite proxy use this value. Set `API_HOST=127.0.0.1` for a local-only API listener.
+
+Copy `.env.example` to `.env` for local email delivery. Set SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS and RECEIVER_EMAIL in the server environment. SMTP_USER is the sender address. Use the SMTP provider's secure connection settings. Without credentials the endpoint responds with HTTP 503 and the form retains its draft. Email, phone and WhatsApp links work independently.
+
+## Build and deploy
+
+1. Run `npm run lint` and `npm run build`. The JavaScript project has no TypeScript check configured.
+2. Serve `dist/` as static files. `npm run preview` previews the production bundle locally.
+3. Run `node server.js` with the production mail settings. Route /api/contact to that service over the same origin. For split hosting, build with VITE_API_BASE_URL set to the API origin and set FRONTEND_ORIGIN on the server to the website origin including https.
+4. The public URL used in the metadata, sitemap and robots file is https://vebgenix.com. The local preview does not publish to this domain.
+
+## Content and motion
+
+- Edit the six agency services in `src/services.js` and their enquiry names in `src/enquiry.js`. The navbar, service rows, footer and enquiry field share the same service IDs. Keep the matching service URLs and names in the structured data in `index.html` up to date.
+- The project planner uses `src/projectPlans.js` to pair each service with goals and deliverables or integrations. Both the planner and the enquiry form use `src/components/Dropdown.jsx`.
+- Restart the enquiry API when changing the allowed service IDs. The FAQ topics and answers live in `src/components/FAQ.jsx`. Its question buttons open independently, and answers stay open when visitors switch topics.
+
+- The hero uses a locally generated React Three Fiber model with custom geometry and shaders inspired by the LINKWORKS reference. It requires no remote film or model. Drag the rings or focus them and use the arrow keys. **Align** brings the bands into a single plane and **Release** restores their individual rotations.
+- Rendering pauses outside the viewport and when the document is hidden. CSS rings cover unavailable WebGL. **Pause** stops continuous motion. Reduced motion keeps the page readable without character scrambling or ambient loops.
+- `src/components/ServiceOrbit.jsx` links the icons to the service list. `TextDecode.jsx` animates the hero, service names and section headings with GSAP.
+- The Work section (`#work`) uses the supplied silent 44-second web export and poster in `public/media/`. Playback is user initiated. Keep byte-range support enabled on the static host for seeking. Chapter times and text descriptions live in `src/components/ProductFilm.jsx`. The three interactive design concepts remain at `#concepts`.
+- `src/appTypes.js` contains example project scopes grouped by industry for `#apps`. Each example opens a details dialog and can prepare a brief. Technology suggestions illustrate possible choices for a future build. The overview at `#stack` lists tools by area.
+- The planner (`#build`) visualises the chosen product, action and destination in `Workflow.jsx`. The animation is illustrative. No external integration is called. The draft remains local until the visitor submits the enquiry form.
+- Fontsource packages serve Inter Tight, Newsreader and IBM Plex Mono locally. `public/logo.png` is used for the wordmark, footer and favicon.
+
+## Release checks
+
+1. Open `/#work` directly, start the demo from the poster, seek to a different chapter, then pause it. Check sample data and the written description.
+2. In `/#apps`, filter by industry, open a card, dismiss it with Escape and verify keyboard focus returns to the card. Start a brief and verify the service and editable features on the contact form.
+3. In `/#build`, change all three controls and verify the diagram and draft agree. Select “No integration yet” and check that the draft omits the external service.
+4. Repeat on a narrow screen and with reduced motion. Check both themes and the menu. Verify live mail delivery only on a configured server.

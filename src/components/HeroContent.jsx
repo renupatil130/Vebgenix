@@ -1,55 +1,37 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import Button from './Button';
-import './HeroContent.css';
+import TextDecode from './TextDecode';
+import { Arrow } from './Arrow';
 
-const HeroContent = () => {
-  const containerVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: { 
-        duration: 0.8, 
-        ease: "easeOut",
-        staggerChildren: 0.2
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0 }
-  };
-
+export default function HeroContent() {
   return (
-    <motion.div 
-      className="hero-main-content"
-      initial="hidden"
-      animate="visible"
-      variants={containerVariants}
-    >
-      <motion.div className="hero-badge" variants={itemVariants}>
-        <span className="badge-dot"></span>
-        <span className="badge-text-solid">Software Development Studio</span>
-      </motion.div>
-      
-      <motion.h1 className="hero-heading" variants={itemVariants}>
-        <span className="visually-hidden">The best website developer in Davangere, Chitradurga, and Shivamogga. The best software developers and app developers near me.</span>
-        Build Smarter<br/>
-        <span className="gradient-text">Digital Systems.</span>
-      </motion.h1>
-      
-      <motion.p className="hero-subtitle" variants={itemVariants}>
-        Vebgenix engineers custom software, ERP platforms, automation workflows, and digital products for businesses that need more than off-the-shelf solutions. We deliver systems that fit exactly how your business operates — and scale as it grows.
-      </motion.p>
-      
-      <motion.div className="hero-cta-wrapper" variants={itemVariants}>
-        <Button variant="cta" href="#contact">Book a Consultation</Button>
-        <Button variant="navbar" href="#services">Explore Services</Button>
-      </motion.div>
-    </motion.div>
+    <div className="hero-copy">
+      <p className="eyebrow">
+        <span className="beacon" />
+        Creative & digital agency · India
+      </p>
+      <TextDecode as="h1" hero className="hero-heading" text={'Brands, apps\n& campaigns.'} />
+      <p className="hero-summary">
+        Vebgenix designs brand identities, builds websites and apps, and helps customers find you through SEO.{' '}
+        <span>We also produce films, 3D visuals, event graphics and PR campaigns.</span>
+      </p>
+      <div className="hero-actions">
+        <a className="action-solid" href="#contact">
+          Start a project <Arrow />
+        </a>
+        <a className="action-line" href="#work">
+          Explore work <Arrow down />
+        </a>
+      </div>
+      <ul className="hero-services">
+        <li>
+          Design<span>Brand &amp; 3D</span>
+        </li>
+        <li>
+          Develop<span>Web &amp; apps</span>
+        </li>
+        <li>
+          Promote<span>SEO &amp; PR</span>
+        </li>
+      </ul>
+    </div>
   );
-};
-
-export default HeroContent;
+}

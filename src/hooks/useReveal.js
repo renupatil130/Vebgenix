@@ -1,28 +1,29 @@
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 
-const useReveal = () => {
-  useEffect(() => {
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
-    };
+export default function useReveal() {
+  useLayoutEffect(() => {
+    if (!('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          if (isIntersecting) {
+            target.classList.remove('awaiting-reveal');
+            observer.unobserve(target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -6% 0px' },
+    );
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
-        }
-      });
-    }, observerOptions);
-
-    const revealElements = document.querySelectorAll('.reveal');
-    revealElements.forEach((el) => observer.observe(el));
-
-    // Cleanup
+    // Opt in after mounting so unobserved or replaced content is always readable.
+    const elements = document.querySelectorAll('.reveal');
+    elements.forEach((element) => {
+      element.classList.add('awaiting-reveal');
+      observer.observe(element);
+    });
     return () => {
-      revealElements.forEach((el) => observer.unobserve(el));
+      observer.disconnect();
+      elements.forEach((element) => element.classList.remove('awaiting-reveal'));
     };
   }, []);
-};
-
-export default useReveal;
+}
