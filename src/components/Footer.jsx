@@ -101,7 +101,7 @@ const Footer = ({ onExplore, paused, togglePause }) => (
 
     <div className="footer-bottom">
       <span>© {new Date().getFullYear()} Vebgenix</span>
-      <span>Creative &amp; digital agency · India</span>
+      <span>Creative &amp; digital agency · Karnataka</span>
     </div>
   </footer>
 );
