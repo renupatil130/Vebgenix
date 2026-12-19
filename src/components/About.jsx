@@ -22,7 +22,7 @@ export default function About() {
         <span className="label-text">About Vebgenix</span>
         <TextDecode text={'One team for\nyour launch.'} />
         <p className="section-subheading">
-          Vebgenix is a creative and digital agency in Karnataka, India. We work with businesses
+          Vebgenix is a creative and digital agency in Davangere, Karnataka, India. We work with businesses
           on brand design, software, video, search marketing, print and media relations.
         </p>
       </div>

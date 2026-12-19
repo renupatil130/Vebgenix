@@ -61,7 +61,7 @@ const Footer = ({ onExplore, paused, togglePause }) => (
     <div className="footer-links-grid">
       <div className="footer-brand-section">
         <a className="footer-brand" href="#home">
-          <img src="/logo.png" alt="" width="36" height="36" />
+          <img src="/logo-96.png" alt="" width="36" height="36" />
           <span>Vebgenix</span>
         </a>
         <p>Brand identities, websites, software and campaigns, from the first sketch to launch day and beyond.</p>

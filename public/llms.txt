@@ -1,0 +1,19 @@
+# Vebgenix
+
+> Creative and digital agency based in Davangere, Karnataka, India. Branding, website and app development, video and 3D, SEO and digital marketing, print and event branding, and PR and media relations.
+
+## Contact
+- Email: contact@vebgenix.com
+- Phone / WhatsApp: +91 821 731 5239
+- Website: https://www.vebgenix.com/
+
+## Services
+- Branding & Graphic Design: logo suite, brand guide, editable templates
+- Website & App Development: UI/UX prototypes, web and mobile apps, API and ERP integrations
+- Video Production & 3D: storyboards, video edits, 3D product visuals
+- Digital Marketing & SEO: technical SEO audits, keyword plans, campaign reporting
+- Print & Event Branding: invitations, brochures, booths and signage
+- PR & Media Relations: press kits, journalist outreach, interview preparation
+
+## Products
+- Educational ERP: attendance, timetables, parent portal and fee receipts for schools: https://app.vebgenix.com/
