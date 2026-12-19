@@ -6,7 +6,7 @@ export default function HeroContent() {
     <div className="hero-copy">
       <p className="eyebrow">
         <span className="beacon" />
-        Creative & digital agency · India
+        Creative & digital agency · Karnataka
       </p>
       <TextDecode as="h1" hero className="hero-heading" text={'Brands, apps\n& campaigns.'} />
       <p className="hero-summary">

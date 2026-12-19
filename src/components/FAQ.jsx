@@ -22,7 +22,7 @@ const topics = [
       ],
       [
         'Can we work together remotely?',
-        'Yes. We’re based in Davangere, Karnataka, India. Tell us your time zone and preferred way to meet so we can agree on a review schedule.',
+        'Yes. We’re based in Davangere and work with clients across Karnataka and beyond. Tell us your time zone and preferred way to meet so we can agree on a review schedule.',
       ],
     ],
   },
