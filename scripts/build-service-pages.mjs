@@ -125,7 +125,7 @@ ${jsonLd(page)}
 
       <section class="sp-section" aria-labelledby="get">
         <p class="sp-label">What you get</p>
-        <h2 id="get">What’s included in ${esc(page.name.toLowerCase())}</h2>
+        <h2 id="get">What’s included in ${esc(page.name)}</h2>
         <div class="sp-grid">
 ${page.get.map(([h, p]) => `          <div>\n            <h3>${esc(h)}</h3>\n            <p>${esc(p)}</p>\n          </div>`).join('\n')}
         </div>
@@ -143,7 +143,6 @@ ${page.steps.map(([h, p]) => `          <li><h3>${esc(h)}</h3><p>${esc(p)}</p></
         <p class="sp-label">Who it’s for</p>
         <h2 id="who">${esc(page.name)} for businesses in Karnataka</h2>
 ${page.who.map((p) => `        <p>${esc(p)}</p>`).join('\n')}
-        <p>We work with clients in ${esc(site.cities)}, and beyond.</p>
       </section>
 
       <section class="sp-section sp-faq" aria-labelledby="faq">
