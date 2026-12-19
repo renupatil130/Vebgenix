@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "share": "node scripts/share.js",
-    "share:lan": "node scripts/share.js --lan"
+    "share:lan": "node scripts/share.js --lan",
+    "pages": "node scripts/build-service-pages.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter-tight": "^5.3.1",

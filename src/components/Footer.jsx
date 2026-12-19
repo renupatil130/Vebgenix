@@ -31,7 +31,7 @@ function FooterRings({ paused, togglePause }) {
   );
 }
 
-const Footer = ({ onExplore, paused, togglePause }) => (
+const Footer = ({ paused, togglePause }) => (
   <footer className="section-container site-footer">
     <div className="footer-cta" id="project">
       <div className="footer-cta-copy">
@@ -67,7 +67,7 @@ const Footer = ({ onExplore, paused, togglePause }) => (
         <p>Brand identities, websites, software and campaigns, from the first sketch to launch day and beyond.</p>
         <a
           className="footer-domain"
-          href="https://vebgenix.com"
+          href="https://www.vebgenix.com/"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -77,8 +77,8 @@ const Footer = ({ onExplore, paused, togglePause }) => (
 
       <nav className="footer-nav" aria-label="Services">
         <h3>Services</h3>
-        {services.map(({ title, type }) => (
-          <a key={type} href={'#service-' + type} onClick={(event) => onExplore(event, type)}>
+        {services.map(({ title, type, page }) => (
+          <a key={type} href={page}>
             {title}
           </a>
         ))}

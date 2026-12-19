@@ -8,12 +8,12 @@
 - Website: https://www.vebgenix.com/
 
 ## Services
-- Branding & Graphic Design: logo suite, brand guide, editable templates
-- Website & App Development: UI/UX prototypes, web and mobile apps, API and ERP integrations
-- Video Production & 3D: storyboards, video edits, 3D product visuals
-- Digital Marketing & SEO: technical SEO audits, keyword plans, campaign reporting
-- Print & Event Branding: invitations, brochures, booths and signage
-- PR & Media Relations: press kits, journalist outreach, interview preparation
+- [Branding & Graphic Design](https://www.vebgenix.com/services/branding-graphic-design/): logo suite, brand guide, editable templates
+- [Website & App Development](https://www.vebgenix.com/services/website-app-development/): UI/UX prototypes, web and mobile apps, API and ERP integrations
+- [Video Production & 3D](https://www.vebgenix.com/services/video-production-3d/): storyboards, video edits, 3D product visuals
+- [Digital Marketing & SEO](https://www.vebgenix.com/services/seo-digital-marketing/): technical SEO audits, keyword plans, campaign reporting
+- [Print & Event Branding](https://www.vebgenix.com/services/print-event-branding/): invitations, brochures, booths and signage
+- [PR & Media Relations](https://www.vebgenix.com/services/pr-media-relations/): press kits, journalist outreach, interview preparation
 
 ## Products
 - Educational ERP: attendance, timetables, parent portal and fee receipts for schools: https://app.vebgenix.com/

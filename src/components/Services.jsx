@@ -42,7 +42,7 @@ export default function Services({ onChoose, selected, setSelected, animate }) {
         <ServiceArt index={Math.max(0, services.findIndex(({ type }) => type === selected))} />
       </div>
       <div className="service-list" data-animate={animate}>
-        {services.map(({ title, description, type, icon: Icon, deliverables, action }, i) => {
+        {services.map(({ title, description, type, icon: Icon, deliverables, action, page }, i) => {
           const open = selected === type;
           return (
             <article className="service reveal" data-open={open} key={type} style={{ '--order': i }}>
@@ -67,6 +67,9 @@ export default function Services({ onChoose, selected, setSelected, animate }) {
                   </ul>
                   <a href="#contact" onClick={() => onChoose(type)} className="service-link">
                     {action} <Arrow diagonal />
+                  </a>
+                  <a href={page} className="service-link service-page-link">
+                    More about {title} <Arrow diagonal />
                   </a>
                 </div>
               </div>

@@ -106,7 +106,7 @@ function App() {
           <FAQ />
           <Contact service={service} onChoose={setService} brief={brief} setBrief={setBrief} />
         </main>
-        <Footer onExplore={exploreService} paused={paused} togglePause={togglePause} />
+        <Footer paused={paused} togglePause={togglePause} />
       </div>
     </MotionConfig>
   );

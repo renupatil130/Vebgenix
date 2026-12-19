@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.vebgenix.com/</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
+  <url><loc>https://www.vebgenix.com/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://www.vebgenix.com/services/branding-graphic-design/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://www.vebgenix.com/services/website-app-development/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://www.vebgenix.com/services/video-production-3d/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://www.vebgenix.com/services/seo-digital-marketing/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://www.vebgenix.com/services/print-event-branding/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://www.vebgenix.com/services/pr-media-relations/</loc><lastmod>2026-12-20</lastmod></url>
 </urlset>
