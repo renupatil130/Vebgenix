@@ -69,7 +69,7 @@ export default function Navbar({ theme, toggleTheme, onExplore, paused }) {
     >
       <div className="nav-frame">
         <a ref={logo} href="#home" className="logo" aria-label={companyName} onClick={close}>
-          <img src="/logo.png" alt="" width="44" height="44" />
+          <img src="/logo-96.png" alt="" width="44" height="44" />
           <span className="logo-name" aria-hidden="true">
             {[...companyName].map((letter, index) => (
               <span key={index} style={{ '--letter': index }}>{letter}</span>
