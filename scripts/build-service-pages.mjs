@@ -4,6 +4,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pages, site } from './service-pages.data.mjs';
+import { policies } from '../src/policies.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -186,8 +187,12 @@ ${footerServices}
           <a href="${site.whatsapp}" rel="noopener noreferrer">WhatsApp</a>
         </address>
       </div>
+      <nav class="sp-policies" aria-label="Legal and support">
+${policies.map(({ href, title }) => `        <a href="${href}">${esc(title)}</a>`).join('\n')}
+      </nav>
       <p class="sp-copy">© 2026 Vebgenix · Davangere, Karnataka</p>
     </footer>
+    <script type="module" src="/src/servicePage.js"></script>
   </body>
 </html>
 `;

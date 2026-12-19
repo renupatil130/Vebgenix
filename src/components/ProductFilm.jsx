@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Play, Pause, Film } from 'lucide-react';
 import TextDecode from './TextDecode';
 import ErpLink from './ErpLink';
+import BrandLoader from './BrandLoader';
 import { Arrow } from './Arrow';
 import './ProductFilm.css';
 
@@ -34,6 +35,7 @@ export default function ProductFilm({ onBrief }) {
   const player = useRef(null);
   const [started, setStarted] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [buffering, setBuffering] = useState(false);
   const [chapter, setChapter] = useState(0);
   const [failed, setFailed] = useState(false);
 
@@ -97,14 +99,24 @@ export default function ProductFilm({ onBrief }) {
               setPlaying(true);
               setStarted(true);
             }}
+            onWaiting={() => setBuffering(true)}
+            onPlaying={() => setBuffering(false)}
             onTimeUpdate={(event) => {
               const time = event.currentTarget.currentTime;
               setChapter(chapters.findLastIndex(([start]) => start <= time));
             }}
-            onPause={() => setPlaying(false)}
+            onPause={() => {
+              setBuffering(false);
+              setPlaying(false);
+            }}
             onEnded={() => setStarted(false)}
             onError={() => setFailed(true)}
           />
+          {playing && buffering && !failed && (
+            <div className="film-loading" role="status" aria-label="Loading ERP video">
+              <BrandLoader />
+            </div>
+          )}
           {!started && !failed && (
             <button
               className="play-demo"

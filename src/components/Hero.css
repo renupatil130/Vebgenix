@@ -274,6 +274,13 @@
   opacity: 0.55;
   cursor: default;
 }
+.ring-loading {
+  --loader-size: clamp(64px, 8vw, 112px);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
 .ring-poster {
   position: absolute;
   inset: 17%;

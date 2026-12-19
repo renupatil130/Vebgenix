@@ -17,13 +17,15 @@ import Footer from './components/Footer';
 import Navbar from './components/Navbar';
 import useReveal from './hooks/useReveal';
 import { services } from './services';
+import { applyTheme } from './theme';
+import { finishSplash } from './splash';
 
 function linkedService() {
   return services.find(({ type }) => window.location.hash === '#service-' + type)?.type;
 }
 
 function App() {
-  const [theme, setTheme] = useState('dark');
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'dark');
   const [paused, setPaused] = useState(false);
   const [service, setService] = useState('');
   const [expanded, setExpanded] = useState(() => ({
@@ -58,9 +60,13 @@ function App() {
     return () => window.removeEventListener('hashchange', followService);
   }, []);
 
-  useLayoutEffect(() => {
-    document.documentElement.dataset.theme = theme;
-  }, [theme]);
+  useLayoutEffect(finishSplash, []);
+
+  function toggleTheme() {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    setTheme(next);
+  }
 
   useLayoutEffect(() => {
     const target = document.getElementById(window.location.hash.slice(1));
@@ -80,7 +86,7 @@ function App() {
           onExplore={exploreService}
           paused={paused}
           theme={theme}
-          toggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+          toggleTheme={toggleTheme}
         />
         <motion.div className="page-progress" style={{ scaleX: scrollYProgress }} />
         <main>

@@ -1,4 +1,5 @@
 import { Component, lazy, Suspense, useRef } from 'react';
+import BrandLoader from './BrandLoader';
 
 const HeroScene = lazy(() => import('./HeroScene'));
 
@@ -70,7 +71,11 @@ export default function RingModel({ active, canRender, onFailure, aligned = fals
     >
       {canRender ? (
         <SceneBoundary fallback={<Poster />} onFailure={onFailure}>
-          <Suspense fallback={<Poster />}>
+          <Suspense fallback={decorative ? <Poster /> : (
+            <div className="ring-loading" role="status" aria-label="Loading interactive rings">
+              <BrandLoader />
+            </div>
+          )}>
             <HeroScene
               input={input}
               active={active}

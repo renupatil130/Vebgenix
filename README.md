@@ -31,9 +31,16 @@ Copy `.env.example` to `.env` for local email delivery. Set SMTP_HOST, SMTP_PORT
 ## Build and deploy
 
 1. Run `npm run lint` and `npm run build`. The JavaScript project has no TypeScript check configured.
-2. Serve `dist/` as static files. `npm run preview` previews the production bundle locally.
+2. Serve `dist/` as static files with directory indexes enabled. Route each policy URL to its own `index.html` before any fallback to the home page. `npm run preview` previews the production bundle locally.
 3. Run `node server.js` with the production mail settings. Route /api/contact to that service over the same origin. For split hosting, build with VITE_API_BASE_URL set to the API origin and set FRONTEND_ORIGIN on the server to the website origin including https.
-4. The public URL used in the metadata, sitemap and robots file is https://vebgenix.com. The local preview does not publish to this domain.
+4. The public URL used in the metadata, sitemap and robots file is https://www.vebgenix.com. The local preview does not publish to this domain.
+
+## Policies and support
+
+- The four public documents live in `privacy-policy/`, `terms-and-conditions/`, `cookie-policy/` and `accessibility/`. Edit each folder’s HTML fragment directly. Vite uses `scripts/sitePages.js` to wrap it in a shared, printable document at development and build time. The articles work without JavaScript.
+- Page titles, links and summaries are in `src/policies.js`. If the links change, update the static fallback in `index.html` and run `npm run pages` to regenerate the service footers. Keep the revision date in the template and the routes in `public/sitemap.xml` current. The enquiry notice opens a separate tab so the draft stays in place.
+- Before publishing, confirm the business identity and privacy contact, hosting and mail providers, log and email retention, and project terms with the owner and legal adviser. Check the deployed host for cookies, injected scripts and third-party services. Revisit notices and consent controls before adding optional analytics, ads or embedded tools.
+- Selecting light mode stores only the theme under `vebgenix-theme` in per-tab session storage. Dark mode clears this key. Storage failure leaves the current page usable. No tracker or cookie consent library is installed.
 
 ## Content and motion
 
@@ -49,7 +56,8 @@ Copy `.env.example` to `.env` for local email delivery. Set SMTP_HOST, SMTP_PORT
 - The Work section (`#work`) uses the supplied silent 44-second web export and poster in `public/media/`. Playback is user initiated. Keep byte-range support enabled on the static host for seeking. Chapter times and text descriptions live in `src/components/ProductFilm.jsx`. The three interactive design concepts remain at `#concepts`.
 - `src/appTypes.js` contains example project scopes grouped by industry for `#apps`. Each example opens a details dialog and can prepare a brief. Technology suggestions illustrate possible choices for a future build. The overview at `#stack` lists tools by area.
 - The planner (`#build`) visualises the chosen product, action and destination in `Workflow.jsx`. The animation is illustrative. No external integration is called. The draft remains local until the visitor submits the enquiry form.
-- Fontsource packages serve Inter Tight, Newsreader and IBM Plex Mono locally. `public/logo.png` is used for the wordmark, footer and favicon.
+- Fontsource packages serve Inter Tight, Newsreader and IBM Plex Mono locally. The header and footer use `public/logo-96.png` and social previews use `public/og-image.jpg`. The transparent 256 px `public/vebgenix-mark.png` is used for the splash, policy headers, 3D scene loading, video buffering and pending enquiries.
+- The shared splash markup comes from `scripts/sitePages.js`. The homepage splash in `src/brand.css` and `src/splash.js` runs for 2.5 seconds from its first frame, including a 250 ms fade. Fragment links and reduced motion skip the timed entrance. A CSS fallback exposes the document if scripts fail to start.
 - The Vebgenix name appears letter by letter on page load. After the entrance, only the icon flips sideways on scroll and mouse hover. Scrolling up reverses the turn. Both effects respect the site pause control and reduced-motion preferences.
 
 ## Release checks
@@ -58,3 +66,4 @@ Copy `.env.example` to `.env` for local email delivery. Set SMTP_HOST, SMTP_PORT
 2. In `/#apps`, filter by industry, open a card, dismiss it with Escape and verify keyboard focus returns to the card. Start a brief and verify the service and editable features on the contact form.
 3. In `/#build`, change all three controls and verify the diagram and draft agree. Select “No integration yet” and check that the draft omits the external service.
 4. Repeat on a narrow screen and with reduced motion. Check both themes and the menu. Verify live mail delivery only on a configured server.
+5. Follow all four footer links, refresh each page and verify the title, active link, contact information and Home button. Switch themes, check the privacy notice from an unfinished enquiry and confirm that the original tab retains the draft. Test a direct policy visit with JavaScript disabled.

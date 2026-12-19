@@ -6,6 +6,7 @@ import { Blocks, CircleHelp, Monitor, PanelsTopLeft, Smartphone } from 'lucide-r
 import Dropdown from './Dropdown';
 import { Arrow } from './Arrow';
 import TextDecode from './TextDecode';
+import BrandLoader from './BrandLoader';
 import './Contact.css';
 
 const preview = import.meta.env.MODE === 'share';
@@ -193,9 +194,15 @@ export default function Contact({ service, onChoose, brief, setBrief }) {
               </a>.
             </p>
           )}
-          <button className="action-solid" type="submit">
+          <p className="enquiry-privacy" id="enquiry-privacy">
+            We use your details to respond to your enquiry. Please leave out passwords and student records.{' '}
+            <a href="/privacy-policy/" target="_blank" rel="noopener noreferrer" aria-label="Privacy Policy (opens in a new tab)">
+              Privacy Policy <span aria-hidden="true">↗</span>
+            </a>
+          </p>
+          <button className="action-solid" type="submit" aria-describedby="enquiry-privacy">
             {preview ? 'Open email draft' : sending ? 'Sending…' : 'Send enquiry'}
-            <Arrow diagonal />
+            {sending ? <BrandLoader /> : <Arrow diagonal />}
           </button>
         </fieldset>
         <div role="status">

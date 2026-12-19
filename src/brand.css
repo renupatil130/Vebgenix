@@ -1,0 +1,99 @@
+/* Shared by the initial HTML, the React app and the standalone documents. */
+#brand-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 47%, #12376766, transparent 54%), var(--bg-color, #08111f);
+  color: var(--text-color, #f4f7fa);
+  animation: splash-out 240ms 8s forwards;
+}
+#brand-splash.is-ready {
+  animation: splash-out 250ms var(--fade-start, 0ms) both;
+}
+.brand-intro {
+  display: grid;
+  justify-items: center;
+  gap: 26px;
+}
+.brand-intro strong {
+  font: 600 34px/1 var(--sans, system-ui);
+  letter-spacing: -0.055em;
+  animation: brand-name-in 540ms cubic-bezier(.21,.8,.26,1) 100ms backwards;
+}
+.brand-loader {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--loader-size, 144px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #68affc40, 0 0 42px #137dff14;
+}
+.brand-loader img {
+  display: block;
+  width: 83%;
+  height: auto;
+}
+.brand-intro .brand-loader img {
+  animation: brand-mark-in 700ms cubic-bezier(.2,.8,.26,1) backwards;
+  filter: drop-shadow(0 6px 16px #0088ff35);
+}
+/* A short page transition must show the logo from the very first frame. */
+#brand-splash:has(+ .skip-link) .brand-intro :is(img, strong) {
+  animation: none;
+}
+.brand-loader::before,
+.brand-loader::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid transparent;
+  border-top-color: #02c5ff;
+  border-radius: inherit;
+  animation: brand-spin 1.3s linear infinite;
+}
+.brand-loader::after {
+  inset: 8%;
+  border-top-color: transparent;
+  border-bottom-color: #ff9716;
+  animation-direction: reverse;
+  animation-duration: 1s;
+}
+[data-paused='true'] .brand-loader::before,
+[data-paused='true'] .brand-loader::after {
+  animation-play-state: paused;
+}
+@keyframes brand-spin {
+  to { transform: rotate(1turn); }
+}
+@keyframes brand-mark-in {
+  from { opacity: 0; transform: perspective(320px) rotateY(-105deg) scale(.72); }
+}
+@keyframes brand-name-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
+@keyframes splash-out {
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+@media (scripting: none) {
+  #brand-splash {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-intro strong,
+  .brand-intro .brand-loader img,
+  .brand-loader::before,
+  .brand-loader::after {
+    animation: none;
+  }
+  /* Show a still mark only until the document is ready. Retain the failure timeout. */
+  #brand-splash:not(.is-ready) {
+    animation: splash-out 1ms 8s forwards !important;
+  }
+}
+@media print {
+  #brand-splash { display: none; }
+}

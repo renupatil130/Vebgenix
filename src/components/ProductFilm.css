@@ -39,6 +39,21 @@
   height: 100%;
   object-fit: contain;
 }
+.film-loading {
+  --loader-size: clamp(54px, 7vw, 88px);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  animation: buffer-in .15s .15s backwards;
+}
+.film-loading .brand-loader {
+  background: #08111ff5;
+}
+@keyframes buffer-in {
+  from { opacity: 0; }
+}
 .play-demo {
   position: absolute;
   inset: 0;

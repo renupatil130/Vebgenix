@@ -6,6 +6,7 @@ import TextDecode from './TextDecode';
 import ErpLink from './ErpLink';
 import { services } from '../services';
 import { projectChat } from '../whatsapp';
+import { policies } from '../policies';
 
 function FooterRings({ paused, togglePause }) {
   const art = useRef(null);
@@ -100,8 +101,10 @@ const Footer = ({ paused, togglePause }) => (
     </div>
 
     <div className="footer-bottom">
-      <span>© {new Date().getFullYear()} Vebgenix</span>
-      <span>Creative &amp; digital agency · Karnataka</span>
+      <span>© {new Date().getFullYear()} Vebgenix · Karnataka, India</span>
+      <nav aria-label="Legal and support">
+        {policies.map(({ href, title }) => <a key={href} href={href}>{title}</a>)}
+      </nav>
     </div>
   </footer>
 );

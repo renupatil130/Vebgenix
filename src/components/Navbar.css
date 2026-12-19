@@ -43,7 +43,7 @@ body[data-scroll-locked] .navbar {
   display: inline-block;
   transform-origin: center bottom;
   animation: logo-letter-in 700ms cubic-bezier(0.22, 0.78, 0.25, 1)
-    calc(100ms + var(--letter) * 65ms) backwards;
+    calc(var(--intro-delay, 0ms) + 100ms + var(--letter) * 65ms) backwards;
 }
 @keyframes logo-letter-in {
   0% {
