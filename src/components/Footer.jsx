@@ -3,6 +3,7 @@ import { Pause, Play } from 'lucide-react';
 import useRingMotion from '../hooks/useRingMotion';
 import RingModel from './RingModel';
 import TextDecode from './TextDecode';
+import ErpLink from './ErpLink';
 import { services } from '../services';
 import { projectChat } from '../whatsapp';
 
@@ -87,6 +88,7 @@ const Footer = ({ onExplore, paused, togglePause }) => (
         <h3>Company</h3>
         <a href="#about">About</a>
         <a href="#process">Process</a>
+        <ErpLink>ERP portal</ErpLink>
         <a href="#work">ERP demo</a>
         <a href="#apps">App catalogue</a>
         <a href="#stack">Tech stack</a>

@@ -241,6 +241,33 @@
 .about-section {
   display: block;
 }
+.erp-link {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  gap: 6px;
+}
+.film-intro .erp-link,
+.app-spec .erp-link {
+  min-height: 44px;
+  color: var(--accent-color);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.app-spec h3:has(+ .erp-link) {
+  margin-bottom: 0;
+}
+.app-spec .erp-link {
+  margin-bottom: 12px;
+}
+.erp-link svg {
+  transition: transform 0.22s;
+}
+.erp-link:is(:hover, :focus-visible) svg {
+  transform: translate(2px, -2px);
+}
 .about-intro,
 .brief-builder .section-intro {
   display: grid;

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Play, Pause, Film } from 'lucide-react';
 import TextDecode from './TextDecode';
+import ErpLink from './ErpLink';
 import { Arrow } from './Arrow';
 import './ProductFilm.css';
 
@@ -67,9 +68,12 @@ export default function ProductFilm({ onBrief }) {
   return (
     <section className="section-container product-film" id="work" aria-labelledby="erp-title">
       <div className="film-intro">
-        <div id="erp-title">
-          <span className="label-text">Featured application</span>
-          <TextDecode text={'Educational\nERP.'} />
+        <div>
+          <div id="erp-title">
+            <span className="label-text">Featured application</span>
+            <TextDecode text={'Educational\nERP.'} />
+          </div>
+          <ErpLink />
         </div>
         <p className="section-subheading">
           Follow a school day through Vebgenix ERP. Teachers take attendance, students check their

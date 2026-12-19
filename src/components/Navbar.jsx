@@ -2,11 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { Arrow } from './Arrow';
 import { ChevronDown } from 'lucide-react';
 import { services } from '../services';
+import useLogoFlip from '../hooks/useLogoFlip';
 import './Navbar.css';
 
 const links = ['Work', 'Apps', 'Stack', 'About', 'Build', 'Process', 'FAQ'];
+const companyName = 'Vebgenix';
 
-export default function Navbar({ theme, toggleTheme, onExplore }) {
+export default function Navbar({ theme, toggleTheme, onExplore, paused }) {
+  const logo = useLogoFlip(paused);
   const [open, setOpen] = useState(false);
   const [showServices, setShowServices] = useState(false);
   const servicesButton = useRef(null);
@@ -65,9 +68,13 @@ export default function Navbar({ theme, toggleTheme, onExplore }) {
       }}
     >
       <div className="nav-frame">
-        <a href="#home" className="logo" onClick={close}>
+        <a ref={logo} href="#home" className="logo" aria-label={companyName} onClick={close}>
           <img src="/logo.png" alt="" width="44" height="44" />
-          Vebgenix
+          <span className="logo-name" aria-hidden="true">
+            {[...companyName].map((letter, index) => (
+              <span key={index} style={{ '--letter': index }}>{letter}</span>
+            ))}
+          </span>
         </a>
         <nav id="site-links" aria-label="Main" className="nav-links">
           <div className="nav-services" onBlur={(event) => {

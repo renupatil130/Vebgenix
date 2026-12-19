@@ -3,6 +3,7 @@ import { Check, X } from 'lucide-react';
 import { allApps, categories } from '../appTypes';
 import { Arrow } from './Arrow';
 import TextDecode from './TextDecode';
+import ErpLink from './ErpLink';
 import './AppCatalogue.css';
 
 function AppDetails({ app, onBrief, onClose }) {
@@ -39,6 +40,7 @@ function AppDetails({ app, onBrief, onClose }) {
           {app.category} · {app.platform}
         </span>
         <h3 id="app-name">{app.name}</h3>
+        {app.name === 'Educational ERP' && <ErpLink />}
         <ul>
           {app.features.map((feature) => (
             <li key={feature}>

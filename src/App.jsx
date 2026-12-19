@@ -78,6 +78,7 @@ function App() {
         </a>
         <Navbar
           onExplore={exploreService}
+          paused={paused}
           theme={theme}
           toggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
         />

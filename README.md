@@ -37,6 +37,8 @@ Copy `.env.example` to `.env` for local email delivery. Set SMTP_HOST, SMTP_PORT
 
 ## Content and motion
 
+- `src/components/ErpLink.jsx` links the featured application, Educational ERP catalogue entry and footer to [app.vebgenix.com](https://app.vebgenix.com/). The video demo stays on the company site.
+
 - Edit the six agency services in `src/services.js` and their enquiry names in `src/enquiry.js`. The navbar, service rows, footer and enquiry field share the same service IDs. Keep the matching service URLs and names in the structured data in `index.html` up to date.
 - The project planner uses `src/projectPlans.js` to pair each service with goals and deliverables or integrations. Both the planner and the enquiry form use `src/components/Dropdown.jsx`.
 - Restart the enquiry API when changing the allowed service IDs. The FAQ topics and answers live in `src/components/FAQ.jsx`. Its question buttons open independently, and answers stay open when visitors switch topics.
@@ -48,6 +50,7 @@ Copy `.env.example` to `.env` for local email delivery. Set SMTP_HOST, SMTP_PORT
 - `src/appTypes.js` contains example project scopes grouped by industry for `#apps`. Each example opens a details dialog and can prepare a brief. Technology suggestions illustrate possible choices for a future build. The overview at `#stack` lists tools by area.
 - The planner (`#build`) visualises the chosen product, action and destination in `Workflow.jsx`. The animation is illustrative. No external integration is called. The draft remains local until the visitor submits the enquiry form.
 - Fontsource packages serve Inter Tight, Newsreader and IBM Plex Mono locally. `public/logo.png` is used for the wordmark, footer and favicon.
+- The Vebgenix name appears letter by letter on page load. After the entrance, only the icon flips sideways on scroll and mouse hover. Scrolling up reverses the turn. Both effects respect the site pause control and reduced-motion preferences.
 
 ## Release checks
 
