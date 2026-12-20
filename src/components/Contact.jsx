@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { projectTypes, validateEnquiry } from '../enquiry';
+import { track } from '../analytics';
 import { projectChat } from '../whatsapp';
 import { serviceIcons } from '../services';
 import { Blocks, CircleHelp, Monitor, PanelsTopLeft, Smartphone } from 'lucide-react';
@@ -82,6 +83,7 @@ export default function Contact({ service, onChoose, brief, setBrief }) {
         signal: AbortSignal.timeout(25000),
       });
       if (!response.ok || (await response.json()).success !== true) throw new Error();
+      track('generate_lead', { method: 'enquiry_form' });
       setStatus('sent');
       form.reset();
       setBrief('');

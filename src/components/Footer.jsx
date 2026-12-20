@@ -105,6 +105,7 @@ const Footer = ({ paused, togglePause }) => (
       <span>© {new Date().getFullYear()} Vebgenix · Davangere, Karnataka, India</span>
       <nav aria-label="Legal and support">
         {policies.map(({ href, title }) => <a key={href} href={href}>{title}</a>)}
+        <button type="button" data-cookie-settings="" aria-controls="cookie-choice">Cookie settings</button>
       </nav>
     </div>
   </footer>

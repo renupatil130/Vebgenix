@@ -5,6 +5,7 @@ import './index.css';
 import App from './App.jsx';
 import './studio.css';
 import { restoreTheme } from './theme';
+import { initAnalytics } from './analytics';
 
 restoreTheme();
 
@@ -13,3 +14,4 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <App />
   </React.StrictMode>,
 );
+initAnalytics();

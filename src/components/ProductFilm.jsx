@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Play, Pause, Film } from 'lucide-react';
+import { track } from '../analytics';
 import TextDecode from './TextDecode';
 import ErpLink from './ErpLink';
 import BrandLoader from './BrandLoader';
@@ -33,6 +34,7 @@ const chapters = [
 
 export default function ProductFilm({ onBrief }) {
   const player = useRef(null);
+  const demoStarted = useRef(false);
   const [near, setNear] = useState(false);
   const [started, setStarted] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -110,7 +112,11 @@ export default function ProductFilm({ onBrief }) {
               setStarted(true);
             }}
             onWaiting={() => setBuffering(true)}
-            onPlaying={() => setBuffering(false)}
+            onPlaying={() => {
+              setBuffering(false);
+              if (!demoStarted.current) track('erp_demo_start');
+              demoStarted.current = true;
+            }}
             onTimeUpdate={(event) => {
               const time = event.currentTarget.currentTime;
               setChapter(chapters.findLastIndex(([start]) => start <= time));
@@ -119,7 +125,11 @@ export default function ProductFilm({ onBrief }) {
               setBuffering(false);
               setPlaying(false);
             }}
-            onEnded={() => setStarted(false)}
+            onEnded={() => {
+              setStarted(false);
+              demoStarted.current = false;
+              track('erp_demo_complete');
+            }}
             onError={() => setFailed(true)}
           />
           {playing && buffering && !failed && (

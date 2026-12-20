@@ -154,6 +154,7 @@ ${footerServices}
       </div>
       <nav class="sp-policies" aria-label="Legal and support">
 ${policies.map(({ href, title }) => `        <a href="${href}">${esc(title)}</a>`).join('\n')}
+        <button type="button" data-cookie-settings="" aria-controls="cookie-choice">Cookie settings</button>
       </nav>
       <p class="sp-copy">© 2026 Vebgenix · Davangere, Karnataka</p>
     </footer>

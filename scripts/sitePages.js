@@ -16,6 +16,17 @@ const splash = (home) => `
       </span>
     </div>`;
 
+const consent = `
+    <aside id="cookie-choice" hidden aria-labelledby="cookie-heading" aria-describedby="cookie-explanation">
+      <strong id="cookie-heading" data-choice-status>Your privacy</strong>
+      <p id="cookie-explanation">Allow Google Analytics cookies to measure visits and enquiries? <a href="/cookie-policy/">Cookie policy</a></p>
+      <div class="cookie-options">
+        <button type="button" data-choice="decline">Decline</button>
+        <button type="button" data-choice="allow">Allow analytics</button>
+      </div>
+      <button type="button" class="cookie-close" aria-label="Close without changing cookie settings">×</button>
+    </aside>`;
+
 function policyDocument(page, article) {
   const split = page.title.lastIndexOf(' ') + 1;
   const links = policies.map(item =>
@@ -71,6 +82,7 @@ function policyDocument(page, article) {
     </main>
     <footer class="policy-frame policy-footer">
       <span>© ${new Date().getFullYear()} Vebgenix</span>
+      <button type="button" data-cookie-settings="" aria-controls="cookie-choice">Cookie settings</button>
       <a href="#top">Back to top ↑</a>
     </footer>
     <script type="module" src="/src/policy.js"></script>
@@ -106,7 +118,9 @@ export function sitePages(root) {
         const page = documents.get(resolve(context.filename));
         const isHome = resolve(context.filename) === resolve(root, 'index.html');
         const document = isHome ? homepage(html) : page ? policyDocument(page, html) : html;
-        return document.replace('</head>', brandHead + '\n  </head>').replace('<body>', '<body>' + splash(isHome));
+        return document.replace('</head>', brandHead + '\n  </head>')
+          .replace('<body>', '<body>' + splash(isHome))
+          .replace('</body>', consent + '\n  </body>');
       },
     },
   };

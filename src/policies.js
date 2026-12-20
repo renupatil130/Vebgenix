@@ -12,7 +12,7 @@ export const policies = [
   {
     href: '/cookie-policy/',
     title: 'Cookie Policy',
-    summary: 'What Vebgenix stores in your browser, how long it stays there and how to manage it.',
+    summary: 'How to allow or decline Google Analytics, change your cookie settings and manage the preferences saved in your browser.',
   },
   {
     href: '/accessibility/',

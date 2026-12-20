@@ -1,6 +1,7 @@
 import { Arrow } from './Arrow';
 import TextDecode from './TextDecode';
 import { ChevronDown } from 'lucide-react';
+import { track } from '../analytics';
 import { services } from '../services';
 
 function ServiceArt({ index }) {
@@ -50,7 +51,10 @@ export default function Services({ onChoose, selected, setSelected, animate }) {
                 <button
                   id={'service-' + type}
                   type="button"
-                  onClick={() => setSelected(open ? null : type)}
+                  onClick={() => {
+                    if (!open) track('select_service', { service: page.split('/')[2] });
+                    setSelected(open ? null : type);
+                  }}
                   aria-expanded={open}
                   aria-controls={'info-' + type}
                 >

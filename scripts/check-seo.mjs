@@ -35,6 +35,9 @@ for (const [path, html] of documents) {
   titles.add(title);
   descriptions.add(description);
   one(/<h1\b/g);
+  one(/<aside id="cookie-choice" hidden/g);
+  assert.match(html, /<footer\b[\s\S]*?data-cookie-settings[\s\S]*?<\/footer>|<div id="root">/);
+  assert.doesNotMatch(html, /<(?:script|link)\b[^>]+https:\/\/www\.googletagmanager\.com/i);
   assert.doesNotMatch(html, /noindex|<!-- page-head -->|\/node_modules\//i);
   assert.equal(one(/<link rel="canonical" href="([^"]+)"/g), url);
   assert.equal(one(/<meta property="og:url" content="([^"]+)"/g), url);
