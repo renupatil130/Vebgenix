@@ -58,7 +58,7 @@ The public GA4 stream ID is `G-XJ55RDJYWL`. Only production builds served from `
 - Service detail views and homepage accordion selections use `view_service` and `select_service` with the public service slug. Contact links use `phone_click`, `email_click` and `whatsapp_click`. These count clicks, not completed conversations.
 - The contact form sends `generate_lead` only after the contact endpoint reports success. Use this event in GA4 for confirmed enquiries. Generic form interactions from Enhanced Measurement can include failed attempts.
 - The public demo sends `erp_demo_start` once per playback and `erp_demo_complete` on reaching the end. `erp_portal_click` counts links to the ERP.
-- To verify on the live site, open a fresh browser profile, confirm there are no Google Analytics requests until opt-in, then allow analytics. Check the stream ID on the page view in DevTools and confirm receipt in the property's Realtime report. Decline via Cookie settings and verify analytics stops across tabs. Avoid sending test enquiries to the production mailbox.
+- To verify on the live site, open a fresh browser profile, confirm there are no Google Analytics requests until opt-in, then choose **Allow cookies**. Check the stream ID on the page view in DevTools and confirm receipt in the property's Realtime report. Decline via Cookie settings and verify analytics stops across tabs. Avoid sending test enquiries to the production mailbox.
 
 ## Content and motion
 

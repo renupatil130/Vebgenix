@@ -97,6 +97,7 @@
     padding: 9px 14px;
     font-size: 14px;
   }
+  #cookie-choice .cookie-detail { display: none; }
   #cookie-choice:not([data-saved]) strong {
     position: absolute;
     width: 1px;

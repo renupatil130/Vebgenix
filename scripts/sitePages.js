@@ -18,11 +18,11 @@ const splash = (home) => `
 
 const consent = `
     <aside id="cookie-choice" hidden aria-labelledby="cookie-heading" aria-describedby="cookie-explanation">
-      <strong id="cookie-heading" data-choice-status>Your privacy</strong>
-      <p id="cookie-explanation">Allow Google Analytics cookies to measure visits and enquiries? <a href="/cookie-policy/">Cookie policy</a></p>
+      <strong id="cookie-heading" data-choice-status>We use cookies</strong>
+      <p id="cookie-explanation">We use optional analytics cookies to <span class="cookie-detail">understand how visitors use our website and </span>improve your experience. <a href="/cookie-policy/">Cookie Policy</a></p>
       <div class="cookie-options">
         <button type="button" data-choice="decline">Decline</button>
-        <button type="button" data-choice="allow">Allow analytics</button>
+        <button type="button" data-choice="allow">Allow cookies</button>
       </div>
       <button type="button" class="cookie-close" aria-label="Close without changing cookie settings">×</button>
     </aside>`;

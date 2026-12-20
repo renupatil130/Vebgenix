@@ -125,12 +125,13 @@ export function initAnalytics() {
   if (!liveSite) return;
   const panel = document.getElementById('cookie-choice');
   const status = panel.querySelector('[data-choice-status]');
+  const initialHeading = status.textContent;
   const decline = panel.querySelector('[data-choice="decline"]');
   let opener;
 
   function show(choice) {
     panel.toggleAttribute('data-saved', Boolean(choice));
-    status.textContent = choice ? 'Analytics is ' + (choice === 'allow' ? 'on' : 'off') : 'Your privacy';
+    status.textContent = choice ? 'Analytics is ' + (choice === 'allow' ? 'on' : 'off') : initialHeading;
     panel.hidden = false;
   }
 
