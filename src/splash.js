@@ -1,6 +1,6 @@
-// The intro lasts 2.5 seconds including the 350 ms crossfade.
-// Use the CSS clock so time spent downloading the app counts toward the intro.
-const fadeAt = 2150;
+// Count time spent downloading the app towards the 2.5 second intro.
+const introDuration = 2500;
+const crossfade = 700;
 
 export function finishSplash() {
   const splash = document.getElementById('brand-splash');
@@ -20,18 +20,27 @@ export function finishSplash() {
     splash.remove();
   }
 
-  function skip() {
-    if (root) root.dataset.skipIntro = '';
-    dismiss();
+  function fadeOut(duration, animateHero = false) {
+    events.abort();
+    clearTimeout(timer);
+    splash.style.setProperty('--splash-fade', duration + 'ms');
+    splash.classList.add('is-leaving');
+    if (animateHero) splash.dispatchEvent(new Event('reveal'));
+    // Ignore the symbol's earlier transition so the backdrop fades all the way out.
+    splash.addEventListener('transitionend', (event) => {
+      if (event.target === splash && event.propertyName === 'opacity') dismiss();
+    });
+    // A hidden tab or an interrupted transition may never emit transitionend.
+    timer = window.setTimeout(dismiss, duration + 180);
   }
 
-  function reveal() {
-    events.abort();
-    splash.classList.add('is-leaving');
-    splash.dispatchEvent(new Event('reveal'));
-    // A hidden tab or an interrupted transition may never emit transitionend.
-    splash.addEventListener('transitionend', dismiss, { once: true });
-    timer = window.setTimeout(dismiss, 400);
+  function skip(event) {
+    if (root) root.dataset.skipIntro = '';
+    if (event && ['click', 'wheel', 'touchmove'].includes(event.type) && !reduced.matches) {
+      fadeOut(200);
+    } else {
+      dismiss();
+    }
   }
 
   if (location.hash || reduced.matches || elapsed >= 8000) {
@@ -40,7 +49,7 @@ export function finishSplash() {
   }
   if (!home) {
     if (getComputedStyle(splash).visibility === 'hidden') dismiss();
-    else reveal();
+    else fadeOut(300);
     return;
   }
 
@@ -50,7 +59,10 @@ export function finishSplash() {
   }
   splash.addEventListener('click', skip, options);
   reduced.addEventListener('change', skip, options);
-  timer = window.setTimeout(reveal, Math.max(0, fadeAt - elapsed));
+  timer = window.setTimeout(
+    () => fadeOut(crossfade, true),
+    Math.max(0, introDuration - crossfade - elapsed),
+  );
 
   // React Strict Mode replays the layout effect before first paint.
   return () => {
