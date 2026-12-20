@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { projectTypes, validateEnquiry } from '../enquiry';
 import { track } from '../analytics';
 import { projectChat } from '../whatsapp';
@@ -11,6 +11,8 @@ import BrandLoader from './BrandLoader';
 import './Contact.css';
 
 const preview = import.meta.env.MODE === 'share';
+const apiOrigin = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+const endpoint = apiOrigin ? apiOrigin + '/api/contact' : '/api/contact/';
 const options = Object.entries(projectTypes).map(([value, label]) => ({ value, label }));
 const icons = {
   ...serviceIcons, software: Monitor, mobile: Smartphone, 'product-design': PanelsTopLeft,
@@ -22,11 +24,59 @@ const links = [
   ['Phone', 'tel:+918217315239', '+91 821 731 5239'],
 ];
 
+function draftText(values) {
+  return [
+    values.details, '', values.name, values.email, values.company,
+    projectTypes[values.type] || '',
+  ].filter((line) => line != null).join('\n').trim();
+}
+
+function openDraft(values) {
+  const subject = projectTypes[values.type] || 'Project enquiry';
+  window.location.href = 'mailto:contact@vebgenix.com?subject=' + encodeURIComponent(subject) +
+    '&body=' + encodeURIComponent(draftText(values));
+}
+
 export default function Contact({ service, onChoose, brief, setBrief }) {
+  const formRef = useRef(null);
+  const [draftOnly, setDraftOnly] = useState(preview);
   const [status, setStatus] = useState('idle');
+  const [copyStatus, setCopyStatus] = useState('');
   const [errors, setErrors] = useState({});
   const sending = status === 'sending';
   const whatsapp = projectChat(service);
+
+  useEffect(() => {
+    if (preview || !('IntersectionObserver' in window)) return;
+    const controller = new AbortController();
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      fetch(endpoint, { signal: controller.signal, cache: 'no-store' })
+        .then(response => response.ok ? response.json() : null)
+        .then(result => {
+          if (result?.available === false) setDraftOnly(true);
+        })
+        .catch(() => {
+          // A failed availability check must not prevent a real submission.
+        });
+    }, { rootMargin: '400px' });
+    observer.observe(formRef.current);
+    return () => {
+      observer.disconnect();
+      controller.abort();
+    };
+  }, []);
+
+  async function copyDraft() {
+    const values = Object.fromEntries(new FormData(formRef.current));
+    try {
+      await navigator.clipboard.writeText(draftText(values));
+      setCopyStatus('Copied. Paste your enquiry into an email to contact@vebgenix.com.');
+    } catch {
+      setCopyStatus('Copy the details above and email contact@vebgenix.com.');
+    }
+  }
 
   function validateField(e) {
     const { name, form } = e.target;
@@ -66,22 +116,19 @@ export default function Contact({ service, onChoose, brief, setBrief }) {
       });
       return;
     }
-    if (preview) {
-      const subject = projectTypes[values.type] || 'Project enquiry';
-      const body = [values.details, '', values.name, values.email, values.company].join('\n');
-      window.location.href = 'mailto:contact@vebgenix.com?subject=' + encodeURIComponent(subject) +
-        '&body=' + encodeURIComponent(body);
+    if (draftOnly) {
+      openDraft(values);
       return;
     }
     setStatus('sending');
     try {
-      const origin = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
-      const response = await fetch(origin + '/api/contact', {
+      const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(values),
-        signal: AbortSignal.timeout(25000),
+        signal: AbortSignal.timeout(35000),
       });
+      if (response.status === 503) setDraftOnly(true);
       if (!response.ok || (await response.json()).success !== true) throw new Error();
       track('generate_lead', { method: 'enquiry_form' });
       setStatus('sent');
@@ -116,11 +163,13 @@ export default function Contact({ service, onChoose, brief, setBrief }) {
         </a>
       </div>
       <form
+        ref={formRef}
         onSubmit={submit}
         className="enquiry reveal"
         noValidate
         aria-busy={sending}
         onChange={() => {
+          setCopyStatus('');
           if (status !== 'idle' && !sending) setStatus('idle');
         }}
       >
@@ -188,9 +237,9 @@ export default function Contact({ service, onChoose, brief, setBrief }) {
             />
             {error('details')}
           </label>
-          {preview && (
+          {draftOnly && (
             <p>
-              Send your enquiry from your email app or{' '}
+              Open the draft below, then press Send in your email app. You can also{' '}
               <a href={whatsapp} target="_blank" rel="noopener noreferrer">
                 chat on WhatsApp
               </a>.
@@ -203,7 +252,7 @@ export default function Contact({ service, onChoose, brief, setBrief }) {
             </a>
           </p>
           <button className="action-solid" type="submit" aria-describedby="enquiry-privacy">
-            {preview ? 'Open email draft' : sending ? 'Sending…' : 'Send enquiry'}
+            {sending ? 'Sending…' : draftOnly ? 'Open email draft' : 'Send enquiry'}
             {sending ? <BrandLoader /> : <Arrow diagonal />}
           </button>
         </fieldset>
@@ -213,10 +262,21 @@ export default function Contact({ service, onChoose, brief, setBrief }) {
           )}
           {status === 'error' && (
             <p className="error-note">
-              We couldn’t confirm delivery. Please try again or{' '}
-              <a href="mailto:contact@vebgenix.com">email us directly</a>.
+              We couldn’t confirm delivery. Your details are still here.
             </p>
           )}
+          {(draftOnly || status === 'error') && (
+            <div className="enquiry-backup">
+              <a href="mailto:contact@vebgenix.com">contact@vebgenix.com</a>
+              {!draftOnly && (
+                <button type="button" onClick={() => openDraft(Object.fromEntries(new FormData(formRef.current)))}>
+                  Open email draft
+                </button>
+              )}
+              <button type="button" onClick={copyDraft}>Copy enquiry</button>
+            </div>
+          )}
+          {copyStatus && <p className="enquiry-privacy">{copyStatus}</p>}
         </div>
       </form>
     </section>

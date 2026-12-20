@@ -127,6 +127,27 @@
 .error-note a {
   text-decoration: underline;
 }
+.enquiry-backup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 18px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.enquiry-backup button,
+.enquiry-backup a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  color: var(--text-color);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--accent-color);
+  overflow-wrap: anywhere;
+  text-align: left;
+}
 @media (max-width: 920px) {
   .contact-grid {
     grid-template-columns: 1fr;

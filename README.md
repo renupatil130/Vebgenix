@@ -26,13 +26,20 @@ The preview serves public assets and the compiled site only. Its enquiry button 
 
 If port 3001 is occupied, set `PORT` in `.env` to an available port before starting the project. Both the API and the local Vite proxy use this value. Set `API_HOST=127.0.0.1` for a local-only API listener.
 
-Copy `.env.example` to `.env` for local email delivery. Set SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS and RECEIVER_EMAIL in the server environment. SMTP_USER is the sender address. Use the SMTP provider's secure connection settings. Without credentials the endpoint responds with HTTP 503 and the form retains its draft. Email, phone and WhatsApp links work independently.
+The Vercel function at `api/contact.js` and the local Express server use the same handler in `server/contact.js`. The public form posts to `/api/contact/` to match the site's trailing slash setting. A GET on the same route reports whether the required settings exist. It does not authenticate to the mail provider or send a message.
+
+For Vercel, set the following in Project Settings → Environment Variables for **Production** and redeploy. For local delivery put them in an ignored `.env` file. Do not prefix mail settings with `VITE_`.
+
+- Use the outgoing server shown by the sending mailbox for `SMTP_HOST`. For implicit TLS set `SMTP_PORT=465` and `SMTP_SECURE=true`. For STARTTLS use `SMTP_PORT=587` and `SMTP_SECURE=false`.
+- Set `SMTP_USER` to the authorised sender email address. Store its app password in `SMTP_PASS` as a secret. Set `RECEIVER_EMAIL=contact@vebgenix.com`. Customer addresses are used only for Reply-To and the message body.
+- Run `node --test tests/contact.test.mjs` to test without sending mail. An empty JSON POST must return 400. A valid submission returns 503 for missing configuration, 502 for a provider failure and 200 only after SMTP accepts a recipient. Check the inbox and spam folder separately. Function logs record provider error codes without message contents.
+- If the server is unavailable, visitors can copy their details or open an email draft and press Send in their mail app. The site keeps no database or retry queue of enquiries.
 
 ## Build and deploy
 
 1. Run `npm run lint` and `npm run build`. The JavaScript project has no TypeScript check configured.
 2. Serve `dist/` as static files with directory indexes enabled. Use each page’s directory index and return a 404 for missing pages. The Vercel configuration redirects explicit `index.html` paths to their trailing-slash URLs. `npm run preview` previews the production bundle locally.
-3. Run `node server.js` with the production mail settings. Route /api/contact to that service over the same origin. For split hosting, build with VITE_API_BASE_URL set to the API origin and set FRONTEND_ORIGIN on the server to the website origin including https.
+3. Vercel deploys the function from the repository root alongside the Vite build. For other hosts, run `node server.js` with the mail settings and proxy `/api/contact/` to it. For split hosting, configure `VITE_API_BASE_URL`, the server's `FRONTEND_ORIGIN` and the appropriate CSP connect source.
 4. The public URL used in the metadata, sitemap and robots file is https://www.vebgenix.com. The local preview does not publish to this domain.
 
 ## Search and sharing
