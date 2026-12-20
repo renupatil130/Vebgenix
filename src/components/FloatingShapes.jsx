@@ -9,8 +9,9 @@ const bands = [
   [1.26, 0.34, [0.14, 0.39, 0.76]],
 ];
 
-export function FloatingShapes({ input, active, aligned, speed = 1 }) {
+export function FloatingShapes({ input, active, aligned, onReady, speed = 1 }) {
   const group = useRef();
+  const firstFrame = useRef(true);
   const time = useRef(0);
   const angles = useMemo(() => new Euler(0, 0, 0, 'ZXY'), []);
   const orientation = useMemo(() => new Quaternion(), []);
@@ -24,6 +25,10 @@ export function FloatingShapes({ input, active, aligned, speed = 1 }) {
   );
   useEffect(() => () => rings.forEach((r) => r.geometry.dispose()), [rings]);
   useFrame((_, delta) => {
+    if (firstFrame.current) {
+      firstFrame.current = false;
+      onReady();
+    }
     const dt = active ? Math.min(delta, 0.05) : 0;
     const t = (time.current += dt * speed);
     const { x, y, turn } = input.current;

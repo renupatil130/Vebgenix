@@ -1,7 +1,8 @@
 .hero-container {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  /* The moving glow can extend past the frame. Keep focus scrolling on the page. */
+  overflow: clip;
   --hero-haze: #16396a38;
   --hero-light: #458cf83b;
   --orbit-line: var(--glass-hover-border);
@@ -61,7 +62,7 @@
 .hero-copy > * {
   pointer-events: auto;
 }
-.eyebrow {
+.hero-copy .eyebrow {
   padding: 6px 11px;
   border: 1px solid var(--studio-line);
   border-radius: 99px;
@@ -274,12 +275,12 @@
   opacity: 0.55;
   cursor: default;
 }
-.ring-loading {
-  --loader-size: clamp(64px, 8vw, 112px);
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
+.ring-media canvas {
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.ring-media[data-ready='true'] canvas {
+  opacity: 1;
 }
 .ring-poster {
   position: absolute;
@@ -288,6 +289,12 @@
   place-items: center;
   perspective: 700px;
   animation: orbit 11s linear infinite;
+  transition: opacity .3s ease;
+}
+.ring-media[data-ready='true'] .ring-poster {
+  opacity: 0;
+  animation-play-state: paused;
+  pointer-events: none;
 }
 [data-animating='false'] .ring-poster {
   animation-play-state: paused;
@@ -482,7 +489,7 @@
     width: 100%;
     max-width: 560px;
   }
-  .eyebrow {
+  .hero-copy .eyebrow {
     font-size: 10px;
     margin-bottom: 18px;
   }
@@ -555,8 +562,12 @@
   .hero-heading {
     font-size: clamp(38px, min(11.8vw, 6svh), 54px);
   }
-  .eyebrow {
+  .hero-copy .eyebrow {
     margin-bottom: 14px;
+    letter-spacing: .045em;
+    text-wrap: balance;
+    gap: 7px;
+    padding-inline: 9px;
   }
   .orbit-node span {
     display: none;
@@ -593,6 +604,12 @@
   }
   .orbit-hint {
     max-width: 150px;
+  }
+  .art-controls button:first-child:not(:only-child) {
+    min-width: 67px;
+  }
+  .art-controls button:last-child {
+    min-width: 54px;
   }
   .hero-actions a {
     font-size: 14px;

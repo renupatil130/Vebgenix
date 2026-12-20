@@ -14,6 +14,7 @@ function supportsWebGL() {
 export default function useRingMotion(root, paused) {
   const [hidden, setHidden] = useState(document.hidden);
   const [canRender, setCanRender] = useState(false);
+  const [hasFrame, setHasFrame] = useState(false);
   const visible = useInView(root);
   // Prepare the canvas just before it enters the viewport, then keep it idle offscreen.
   const near = useInView(root, { margin: '240px 0px', once: true });
@@ -36,6 +37,8 @@ export default function useRingMotion(root, paused) {
     active,
     reduced,
     canRender,
+    ready: canRender && hasFrame,
+    onReady: () => setHasFrame(true),
     onFailure: () => setCanRender(false),
   };
 }

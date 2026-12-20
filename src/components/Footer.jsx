@@ -10,13 +10,14 @@ import { policies } from '../policies';
 
 function FooterRings({ paused, togglePause }) {
   const art = useRef(null);
-  const { active, canRender, reduced, onFailure } = useRingMotion(art, paused);
+  const scene = useRingMotion(art, paused);
+  const { active, reduced } = scene;
   const Icon = paused ? Play : Pause;
 
   return (
     <>
       <div className="footer-rings" ref={art} data-animating={active} aria-hidden="true" inert>
-        <RingModel decorative active={active} canRender={canRender} onFailure={onFailure} />
+        <RingModel decorative {...scene} />
       </div>
       {!reduced && (
         <button

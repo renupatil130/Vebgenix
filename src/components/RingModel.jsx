@@ -1,5 +1,4 @@
 import { Component, lazy, Suspense, useRef } from 'react';
-import BrandLoader from './BrandLoader';
 
 const HeroScene = lazy(() => import('./HeroScene'));
 
@@ -12,7 +11,7 @@ class SceneBoundary extends Component {
     this.props.onFailure();
   }
   render() {
-    return this.state.failed ? this.props.fallback : this.props.children;
+    return this.state.failed ? null : this.props.children;
   }
 }
 
@@ -26,9 +25,9 @@ function Poster() {
   );
 }
 
-export default function RingModel({ active, canRender, onFailure, aligned = false, decorative = false }) {
+export default function RingModel({ active, canRender, ready, onReady, onFailure, aligned = false, decorative = false }) {
   const input = useRef({ x: 0, y: 0, turn: 0, drag: null });
-  const interactive = !decorative && canRender && active;
+  const interactive = !decorative && ready && active;
 
   function trackRings(e) {
     if (!interactive) return;
@@ -45,6 +44,7 @@ export default function RingModel({ active, canRender, onFailure, aligned = fals
   return (
     <div
       className="ring-media"
+      data-ready={ready}
       onPointerMove={trackRings}
       aria-hidden={!interactive}
       tabIndex={interactive ? 0 : undefined}
@@ -69,23 +69,20 @@ export default function RingModel({ active, canRender, onFailure, aligned = fals
         input.current.drag = null;
       }}
     >
-      {canRender ? (
-        <SceneBoundary fallback={<Poster />} onFailure={onFailure}>
-          <Suspense fallback={decorative ? <Poster /> : (
-            <div className="ring-loading" role="status" aria-label="Loading interactive rings">
-              <BrandLoader />
-            </div>
-          )}>
+      <Poster />
+      {canRender && (
+        <SceneBoundary onFailure={onFailure}>
+          <Suspense fallback={null}>
             <HeroScene
+              onReady={onReady}
               input={input}
               active={active}
               aligned={aligned}
               speed={decorative ? 0.48 : 1}
-              fallback={<Poster />}
             />
           </Suspense>
         </SceneBoundary>
-      ) : <Poster />}
+      )}
     </div>
   );
 }

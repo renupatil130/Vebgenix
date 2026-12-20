@@ -1,6 +1,5 @@
 import { Fragment, useLayoutEffect, useRef } from 'react';
 import { gsap } from 'gsap';
-import { introDelay } from '../splash';
 
 const symbols = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&';
 
@@ -47,14 +46,16 @@ export default function TextDecode({
         tween = gsap.to(state, {
           value: 1,
           duration: hero ? 1.4 : 1.12,
-          delay: hero ? 0.45 + introDelay / 1000 : 0,
+          delay: hero ? 0.35 : 0,
           ease: 'none',
           onUpdate: draw,
           onComplete: clear,
         });
       };
       let observer;
-      if (hero || !('IntersectionObserver' in window)) play();
+      const intro = hero && document.querySelector('#brand-splash[data-intro]');
+      if (intro) intro.addEventListener('reveal', play, { once: true });
+      else if (hero || !('IntersectionObserver' in window)) play();
       else {
         observer = new IntersectionObserver(
           ([entry]) => {
@@ -66,6 +67,7 @@ export default function TextDecode({
       }
       return () => {
         observer?.disconnect();
+        if (intro) intro.removeEventListener('reveal', play);
         tween?.kill();
         clear();
       };

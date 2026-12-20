@@ -109,8 +109,9 @@
 }
 .enquiry .brand-loader {
   --loader-size: 32px;
-  background: #08111f;
+  filter: brightness(0);
 }
+:root[data-theme='light'] .enquiry .brand-loader { filter: brightness(0) invert(1); }
 .enquiry [role='status'] p {
   margin-top: 20px;
 }

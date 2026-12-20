@@ -9,8 +9,9 @@ export default function Hero({ paused, togglePause, onExplore }) {
   const root = useRef(null);
   const glow = useRef(null);
   const [aligned, setAligned] = useState(false);
-  const { active, canRender, reduced, onFailure } = useRingMotion(root, paused);
-  const interactive = canRender && active;
+  const scene = useRingMotion(root, paused);
+  const { active, ready, reduced } = scene;
+  const interactive = ready && active;
 
   function moveLight(e) {
     if (!active || e.pointerType !== 'mouse') return;
@@ -38,12 +39,7 @@ export default function Hero({ paused, togglePause, onExplore }) {
       <div className="hero-frame">
         <HeroContent />
         <div className="ring-stage">
-          <RingModel
-            active={active}
-            canRender={canRender}
-            aligned={aligned}
-            onFailure={onFailure}
-          />
+          <RingModel {...scene} aligned={aligned} />
           <ServiceOrbit onExplore={onExplore} />
         </div>
         <div className="hero-foot">
@@ -52,7 +48,7 @@ export default function Hero({ paused, togglePause, onExplore }) {
             {interactive ? 'Drag the rings to rotate' : 'Select an icon to explore a service'}
           </span>
           <div className="art-controls">
-            {canRender && !reduced && (
+            {ready && !reduced && (
               <button
                 type="button"
                 onClick={() => setAligned(!aligned)}

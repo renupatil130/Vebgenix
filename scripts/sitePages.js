@@ -7,12 +7,11 @@ const brandHead = `
     <link rel="preload" as="image" href="/vebgenix-mark.png" />
     <link rel="stylesheet" href="/src/brand.css" />`;
 
-const splash = `
-    <div id="brand-splash" role="status" aria-label="Loading Vebgenix">
-      <div class="brand-intro" aria-hidden="true">
-        <span class="brand-loader"><img src="/vebgenix-mark.png" alt="" width="120" height="120" /></span>
-        <strong>Vebgenix</strong>
-      </div>
+const splash = (home) => `
+    <div id="brand-splash"${home ? ' data-intro' : ''} role="status" aria-label="Loading page">
+      <span class="splash-mark" aria-hidden="true">
+        <img src="/vebgenix-mark.png" alt="" width="144" height="144" fetchpriority="high" />
+      </span>
     </div>`;
 
 function policyDocument(page, article) {
@@ -99,7 +98,8 @@ export function sitePages(root) {
       handler(html, context) {
         const page = documents.get(resolve(context.filename));
         const document = page ? policyDocument(page, html) : html;
-        return document.replace('</head>', brandHead + '\n  </head>').replace('<body>', '<body>' + splash);
+        const home = resolve(context.filename) === resolve(root, 'index.html');
+        return document.replace('</head>', brandHead + '\n  </head>').replace('<body>', '<body>' + splash(home));
       },
     },
   };
