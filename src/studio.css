@@ -838,3 +838,10 @@
     margin: -8px 0 24px;
   }
 }
+
+.service-intro .section-subheading a {
+  color: var(--text-color);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-color);
+  text-underline-offset: .2em;
+}

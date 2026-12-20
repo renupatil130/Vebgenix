@@ -1,6 +1,6 @@
 import { useLayoutEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { MotionConfig, useScroll, motion } from 'framer-motion';
+import useProgressBar from './hooks/useProgressBar';
 import Hero from './components/Hero';
 import Stats from './components/Stats';
 import About from './components/About';
@@ -33,7 +33,7 @@ function App() {
     animate: false,
   }));
   const [brief, setBrief] = useState('');
-  const { scrollYProgress } = useScroll();
+  const progress = useProgressBar('X');
   useReveal();
 
   function togglePause() {
@@ -77,44 +77,42 @@ function App() {
   }, []);
 
   return (
-    <MotionConfig reducedMotion={paused ? 'always' : 'user'}>
-      <div className="app" data-paused={paused}>
-        <a className="skip-link" href="#services">
-          Skip to services
-        </a>
-        <Navbar
-          onExplore={exploreService}
+    <div className="app" data-paused={paused}>
+      <a className="skip-link" href="#services">
+        Skip to services
+      </a>
+      <Navbar
+        onExplore={exploreService}
+        paused={paused}
+        theme={theme}
+        toggleTheme={toggleTheme}
+      />
+      <div className="page-progress" ref={progress} aria-hidden="true" />
+      <main>
+        <Hero
           paused={paused}
-          theme={theme}
-          toggleTheme={toggleTheme}
+          onExplore={exploreService}
+          togglePause={togglePause}
         />
-        <motion.div className="page-progress" style={{ scaleX: scrollYProgress }} />
-        <main>
-          <Hero
-            paused={paused}
-            onExplore={exploreService}
-            togglePause={togglePause}
-          />
-          <Stats />
-          <Services
-            selected={expanded.type}
-            animate={expanded.animate}
-            setSelected={(type) => setExpanded({ type, animate: true })}
-            onChoose={setService}
-          />
-          <ProductFilm onBrief={prepareBrief} />
-          <AppCatalogue onBrief={prepareBrief} />
-          <CaseStudies />
-          <TechStack />
-          <About />
-          <Deliverables onBuild={prepareBrief} />
-          <Process />
-          <FAQ />
-          <Contact service={service} onChoose={setService} brief={brief} setBrief={setBrief} />
-        </main>
-        <Footer paused={paused} togglePause={togglePause} />
-      </div>
-    </MotionConfig>
+        <Stats />
+        <Services
+          selected={expanded.type}
+          animate={expanded.animate}
+          setSelected={(type) => setExpanded({ type, animate: true })}
+          onChoose={setService}
+        />
+        <ProductFilm onBrief={prepareBrief} />
+        <AppCatalogue onBrief={prepareBrief} />
+        <CaseStudies />
+        <TechStack />
+        <About />
+        <Deliverables onBuild={prepareBrief} />
+        <Process />
+        <FAQ />
+        <Contact service={service} onChoose={setService} brief={brief} setBrief={setBrief} />
+      </main>
+      <Footer paused={paused} togglePause={togglePause} />
+    </div>
   );
 }
 

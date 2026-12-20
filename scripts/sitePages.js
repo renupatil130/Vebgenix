@@ -1,10 +1,12 @@
 import { resolve } from 'node:path';
 import { policies } from '../src/policies.js';
-import { site } from './service-pages.data.mjs';
+import { pages } from './service-pages.data.mjs';
+import { esc, home, seoHead, servicePath } from './seo.mjs';
 import { supportChat } from '../src/whatsapp.js';
 
 const brandHead = `
-    <link rel="preload" as="image" href="/vebgenix-mark.png" />
+    <link rel="preload" as="image" fetchpriority="high" href="/vebgenix-mark.png" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2" />
     <link rel="stylesheet" href="/src/brand.css" />`;
 
 const splash = (home) => `
@@ -15,28 +17,16 @@ const splash = (home) => `
     </div>`;
 
 function policyDocument(page, article) {
-  const url = site.origin + page.href;
   const split = page.title.lastIndexOf(' ') + 1;
   const links = policies.map(item =>
     `<a href="${item.href}"${item === page ? ' aria-current="page"' : ''}>${item.title}</a>`
   ).join('\n');
   return `<!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#08111f" />
-    <title>${page.title} | Vebgenix</title>
-    <meta name="description" content="${page.summary}" />
-    <link rel="canonical" href="${url}" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="${page.title} | Vebgenix" />
-    <meta property="og:description" content="${page.summary}" />
-    <meta property="og:url" content="${url}" />
-    <meta property="og:image" content="${site.origin}/og-image.jpg" />
+    ${seoHead({ href: page.href, title: page.title + ' | Vebgenix', description: page.summary })}
     <link rel="stylesheet" href="/src/index.css" />
     <link rel="stylesheet" href="/src/policy.css" />
   </head>
@@ -88,6 +78,23 @@ function policyDocument(page, article) {
 </html>`;
 }
 
+// Keep the initial HTML useful for visitors and crawlers without JavaScript.
+function homepage(html) {
+  const services = pages.map(page =>
+    `<h3><a href="${servicePath(page)}">${esc(page.name)}</a></h3><p>${esc(page.lead)}</p>`
+  );
+  const faq = home.faq.map(([question, answer]) => {
+    const text = [answer].flat().map(part => typeof part === 'string'
+      ? esc(part) : `<a href="${esc(part.href)}">${esc(part.text)}</a>`).join('');
+    return `<details><summary>${esc(question)}</summary><p>${text}</p></details>`;
+  });
+  const links = policies.map(item => `<a href="${item.href}">${esc(item.title)}</a>`);
+  return html.replace('<!-- page-head -->', seoHead(home))
+    .replace('<!-- service-links -->', services.join('\n        '))
+    .replace('<!-- faq-answers -->', faq.join('\n        '))
+    .replace('<!-- policy-links -->', links.join(' · '));
+}
+
 // Render the documents as static HTML so they work without the React bundle or JavaScript.
 export function sitePages(root) {
   const documents = new Map(policies.map(page => [resolve(root, '.' + page.href, 'index.html'), page]));
@@ -97,9 +104,9 @@ export function sitePages(root) {
       order: 'pre',
       handler(html, context) {
         const page = documents.get(resolve(context.filename));
-        const document = page ? policyDocument(page, html) : html;
-        const home = resolve(context.filename) === resolve(root, 'index.html');
-        return document.replace('</head>', brandHead + '\n  </head>').replace('<body>', '<body>' + splash(home));
+        const isHome = resolve(context.filename) === resolve(root, 'index.html');
+        const document = isHome ? homepage(html) : page ? policyDocument(page, html) : html;
+        return document.replace('</head>', brandHead + '\n  </head>').replace('<body>', '<body>' + splash(isHome));
       },
     },
   };

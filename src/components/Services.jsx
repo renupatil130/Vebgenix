@@ -37,7 +37,7 @@ export default function Services({ onChoose, selected, setSelected, animate }) {
         <TextDecode text={'What we\ndo.'} />
         <p className="section-subheading">
           Launch a brand, build a website or reach more customers. Choose a service to see what
-          we can deliver and start a conversation with our team.
+          we can deliver or <a href="/services/">compare all six services</a>.
         </p>
         <ServiceArt index={Math.max(0, services.findIndex(({ type }) => type === selected))} />
       </div>

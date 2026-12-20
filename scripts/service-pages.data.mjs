@@ -8,7 +8,6 @@ export const site = {
   phoneHref: 'tel:+918217315239',
   email: 'contact@vebgenix.com',
   whatsapp: 'https://wa.me/918217315239?text=Hi%20Vebgenix!%20I%E2%80%99d%20like%20to%20discuss%20a%20project.',
-  cities: 'Bengaluru, Mysuru, Hubballi-Dharwad, Mangaluru, Belagavi, Kalaburagi, Davangere and Shivamogga',
 };
 
 export const pages = [
@@ -69,7 +68,7 @@ export const pages = [
       'We build for clients across Karnataka from our base in Davangere, working remotely with regular demos so your team can review progress from anywhere.',
     ],
     faq: [
-      ['Can my website or app connect to existing tools?', 'We can connect websites and apps to payment systems, inventory, CRM and ERP software. Share the tools you use so we can check their integration options.'],
+      ['How can I keep online orders and stock levels in sync?', 'We check how your inventory software shares stock and order data. Then we plan what should happen after a sale, return or cancellation and test those cases before launch.'],
       ['Will the website work well on phones?', 'Yes. We design for small screens first and test pages on different phones and screen sizes before launch.'],
       ['Can you take over an existing website or app?', 'Yes. Share access to the code and hosting and we’ll review its condition before recommending fixes or a rebuild.'],
       ['Do you build school ERP software?', 'Yes. Our Educational ERP covers attendance, timetables, a parent portal and fee receipts, and can be adapted to your school.'],
@@ -133,10 +132,10 @@ export const pages = [
       'We run SEO for businesses in ' + 'Bengaluru, Mysuru, Hubballi-Dharwad, Mangaluru, Belagavi and other Karnataka cities, from our base in Davangere.',
     ],
     faq: [
-      ['Can you improve SEO on my existing website?', 'Yes. We review how search engines find your pages, research relevant keywords and check page speed, titles, content and links. We can also work on local search for the areas you serve.'],
+      ['What does a technical SEO audit cover?', 'We check whether search engines can reach and index your pages, look for broken links and duplicates, and test mobile performance. We prioritise fixes for the pages customers use to find and contact you.'],
       ['How soon will we see results?', 'Technical fixes can show within weeks once Google recrawls the site; new content and local rankings usually take longer. We report progress as it happens, so you can see what is moving.'],
-      ['Can you rank us in several cities?', 'Yes, with a page for each city or region that says something specific about your work there, plus a consistent Google Business Profile.'],
-      ['How do we track SEO and campaign results?', 'We agree on the actions that matter to your business, such as calls, bookings or purchases. With tracking in place, we can compare results across search and paid campaigns.'],
+      ['Can you help customers find us in more than one city?', 'We review which locations you serve and what customers in each area need to know. Where services, coverage or contact details differ, we make those differences clear on your site and business profiles. Rankings vary by search and location.'],
+      ['Which search results should we measure?', 'For a local service business, compare the searches that bring visitors to each service page with the calls, bookings and enquiries those visits generate. For a shop, check product visits and completed orders.'],
     ],
     related: ['website-app-development', 'pr-media-relations', 'branding-graphic-design'],
   },
@@ -146,7 +145,7 @@ export const pages = [
     short: 'Print & events',
     title: 'Print & Event Branding Services in Karnataka | Vebgenix',
     description: 'Brochures, invitations, booth graphics and event signage designed for businesses across Karnataka, prepared to your print supplier’s specifications.',
-    h1: ['Print & event branding', 'that fills the room.'],
+    h1: ['Print & event branding', 'for exhibitions and launches.'],
     lead: 'Take your brand into the room. We design invitations, brochures, booths and wayfinding signs around the venue and prepare artwork to your print supplier’s dimensions and specifications.',
     get: [
       ['Print-ready files', 'Brochures, catalogues, flyers and stationery, set up with correct bleed, colour and resolution.'],

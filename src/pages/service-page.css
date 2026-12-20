@@ -245,3 +245,33 @@ h3 { font-size: 19px; line-height: 1.3; font-weight: 600; color: var(--text); ma
   .sp-footer-inner { grid-template-columns: 1fr; }
   section.sp-section { padding: 48px 0; }
 }
+
+.sp-overview { padding: 40px 0 48px; }
+.sp-overview h1 em { display: block; }
+.sp-directory ol { margin-top: 32px; list-style: none; }
+.sp-directory li { border-top: 1px solid var(--line); }
+.sp-directory a {
+  display: grid;
+  grid-template-columns: 2rem 1fr 1.1fr auto;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 28px 0;
+  text-decoration: none;
+}
+.sp-number { color: var(--accent); font: 13px var(--mono); }
+.sp-directory h3 { font-size: clamp(21px, 2.2vw, 29px); margin: 0; letter-spacing: -.025em; }
+.sp-includes { font-size: 16px; line-height: 1.55; }
+.sp-arrow { color: var(--accent); font: 26px var(--sans); }
+.sp-directory a:is(:hover, :focus-visible) h3 { color: var(--accent); }
+.sp-examples h3 { margin-top: 32px; }
+.sp-examples a { text-underline-offset: .2em; color: var(--text); }
+.sp-examples a:hover { color: var(--accent); }
+@media (max-width: 760px) {
+  .sp-overview { padding: 32px 0 40px; }
+  .sp-directory a { grid-template-columns: auto 1fr auto; gap: 6px 12px; padding: 22px 0; }
+  .sp-includes { grid-row: 2; grid-column: 2 / -1; font-size: 15px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sp-arrow { transition: transform .2s ease; }
+  .sp-directory a:is(:hover, :focus-visible) .sp-arrow { transform: translate(3px, -3px); }
+}

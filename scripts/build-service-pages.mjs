@@ -1,130 +1,45 @@
-// Generates services/<slug>/index.html from scripts/service-pages.data.mjs.
+// Regenerate the service overview, detail pages and public sitemap together.
 // Usage: npm run pages   (the HTML is committed; Vite bundles it on build)
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pages, site } from './service-pages.data.mjs';
+import { esc, directory, paths, seoHead, servicePath } from './seo.mjs';
 import { policies } from '../src/policies.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const bySlug = Object.fromEntries(pages.map((p) => [p.slug, p]));
 
-function jsonLd(page) {
-  const url = `${site.origin}/services/${page.slug}/`;
-  return JSON.stringify({
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Service',
-        '@id': `${url}#service`,
-        name: page.name,
-        serviceType: page.name,
-        description: page.description,
-        url,
-        provider: { '@id': `${site.origin}/#business` },
-        areaServed: { '@type': 'State', name: 'Karnataka' },
-        hasOfferCatalog: {
-          '@type': 'OfferCatalog',
-          name: page.name,
-          itemListElement: page.get.map(([name, description]) => ({
-            '@type': 'Offer',
-            itemOffered: { '@type': 'Service', name, description },
-          })),
-        },
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.origin}/` },
-          { '@type': 'ListItem', position: 2, name: 'Services', item: `${site.origin}/#services` },
-          { '@type': 'ListItem', position: 3, name: page.name, item: url },
-        ],
-      },
-      {
-        '@type': 'FAQPage',
-        mainEntity: page.faq.map(([q, a]) => ({
-          '@type': 'Question',
-          name: q,
-          acceptedAnswer: { '@type': 'Answer', text: a },
-        })),
-      },
-    ],
-  }, null, 2);
-}
-
-function render(page) {
-  const url = `${site.origin}/services/${page.slug}/`;
-  const footerServices = pages.map((p) => `          <a href="/services/${p.slug}/">${esc(p.name)}</a>`).join('\n');
-  return `<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>${esc(page.title)}</title>
-    <meta name="description" content="${esc(page.description)}" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#08111f" />
-    <link rel="canonical" href="${url}" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta property="og:site_name" content="Vebgenix" />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="en_IN" />
-    <meta property="og:url" content="${url}" />
-    <meta property="og:title" content="${esc(page.title)}" />
-    <meta property="og:description" content="${esc(page.description)}" />
-    <meta property="og:image" content="${site.origin}/og-image.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="${esc(page.title)}" />
-    <meta name="twitter:description" content="${esc(page.description)}" />
-    <meta name="twitter:image" content="${site.origin}/og-image.jpg" />
-    <link rel="stylesheet" href="/src/pages/service-page.css" />
-    <script type="application/ld+json">
-${jsonLd(page)}
-    </script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="sp-header">
-      <div class="sp-header-inner">
-        <a class="sp-logo" href="/">
-          <img src="/logo-96.png" alt="" width="36" height="36" />
-          Vebgenix
-        </a>
-        <nav class="sp-nav" aria-label="Main">
-          <a href="/#services">Services</a>
-          <a href="/#work">Work</a>
-          <a href="/#about">About</a>
-          <a href="/#faq">FAQ</a>
-        </nav>
-        <a class="sp-cta" href="/#contact">Let’s talk</a>
-      </div>
-    </header>
-
-    <main id="main">
-      <nav class="sp-crumbs" aria-label="Breadcrumb">
+function serviceList() {
+  return `      <section class="sp-section sp-directory" aria-labelledby="services">
+        <p class="sp-label">Our services</p>
+        <h2 id="services">What do you need to make?</h2>
         <ol>
-          <li><a href="/">Home</a></li>
-          <li><a href="/#services">Services</a></li>
-          <li aria-current="page">${esc(page.short)}</li>
+${pages.map((page, i) => `          <li>
+            <a href="${servicePath(page)}">
+              <span class="sp-number" aria-hidden="true">0${i + 1}</span>
+              <h3>${esc(page.name)}</h3>
+              <span class="sp-includes">${page.get.map(([item]) => esc(item)).join(' · ')}</span>
+              <span aria-hidden="true" class="sp-arrow">↗</span>
+            </a>
+          </li>`).join('\n')}
         </ol>
-      </nav>
-
-      <section class="sp-hero">
-        <p class="sp-eyebrow">Serving businesses across Karnataka</p>
-        <h1>${esc(page.h1[0])} <em>${esc(page.h1[1])}</em></h1>
-        <p class="sp-lead">${esc(page.lead)}</p>
-        <div class="sp-actions">
-          <a class="sp-cta" href="/#contact">Start a project</a>
-          <a class="sp-cta sp-cta-line" href="${site.whatsapp}" rel="noopener noreferrer">Chat on WhatsApp</a>
-        </div>
       </section>
 
-      <section class="sp-section" aria-labelledby="get">
+      <section class="sp-section sp-examples" aria-labelledby="projects">
+        <p class="sp-label">Planning a project</p>
+        <h2 id="projects">How the services fit together</h2>
+        <h3>Launching a product</h3>
+        <p>Start with the packaging and product photographs. A <a href="/services/video-production-3d/">product film or 3D animation</a> can show the details customers ask about. Put it on a <a href="/services/website-app-development/">product page</a> with a clear way to order, then use search data to see which questions the page still needs to answer.</p>
+        <h3>Replacing paperwork at a school</h3>
+        <p>Choose one task, such as taking attendance or issuing fee receipts. Map who enters the information and who needs to see it. <a href="/#work">Watch the Educational ERP demo</a> to see how teachers, administrators and parents use the same records.</p>
+        <h3>Preparing for an exhibition</h3>
+        <p>Bring your floor plan, print deadline and the announcement you want visitors to remember. We can coordinate <a href="/services/print-event-branding/">booth graphics and signage</a> with a <a href="/services/pr-media-relations/">press kit</a> and a page where visitors can request a follow-up.</p>
+      </section>`;
+}
+
+function serviceDetails(page) {
+  return `      <section class="sp-section" aria-labelledby="get">
         <p class="sp-label">What you get</p>
         <h2 id="get">What’s included in ${esc(page.name)}</h2>
         <div class="sp-grid">
@@ -158,7 +73,57 @@ ${page.faq.map(([q, a]) => `        <details>\n          <summary>${esc(q)}</sum
         <div class="sp-related">
 ${page.related.map((s) => `          <a href="/services/${s}/">${esc(bySlug[s].name)}</a>`).join('\n')}
         </div>
+      </section>`;
+}
+
+function render(page) {
+  const overview = page === directory;
+  const footerServices = pages.map(p => `          <a href="${servicePath(p)}">${esc(p.name)}</a>`).join('\n');
+  return `<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    ${seoHead(page)}
+    <link rel="stylesheet" href="/src/pages/service-page.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="sp-header">
+      <div class="sp-header-inner">
+        <a class="sp-logo" href="/">
+          <img src="/logo-96.png" alt="" width="36" height="36" />
+          Vebgenix
+        </a>
+        <nav class="sp-nav" aria-label="Main">
+          <a href="/services/">Services</a>
+          <a href="/#work">Work</a>
+          <a href="/#about">About</a>
+          <a href="/#faq">FAQ</a>
+        </nav>
+        <a class="sp-cta" href="/#contact">Let’s talk</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <nav class="sp-crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          ${overview ? '' : '<li><a href="/services/">Services</a></li>\n          '}<li aria-current="page">${esc(page.short)}</li>
+        </ol>
+      </nav>
+
+      <section class="sp-hero${overview ? ' sp-overview' : ''}">
+        <p class="sp-eyebrow">${overview ? 'Vebgenix services' : 'Serving businesses across Karnataka'}</p>
+        <h1>${esc(page.h1[0])} <em>${esc(page.h1[1])}</em></h1>
+        <p class="sp-lead">${esc(page.lead)}</p>
+        <div class="sp-actions">
+          <a class="sp-cta" href="/#contact">Start a project</a>
+          <a class="sp-cta sp-cta-line" href="${site.whatsapp}" rel="noopener noreferrer">Chat on WhatsApp</a>
+        </div>
       </section>
+
+${overview ? serviceList() : serviceDetails(page)}
 
       <section class="sp-contact" aria-labelledby="contact">
         <p class="sp-label">Contact Vebgenix</p>
@@ -198,9 +163,17 @@ ${policies.map(({ href, title }) => `        <a href="${href}">${esc(title)}</a>
 `;
 }
 
-for (const page of pages) {
-  const out = join(root, 'services', page.slug, 'index.html');
+for (const page of [directory, ...pages]) {
+  const out = join(root, 'services', page.slug ?? '', 'index.html');
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, render(page));
-  console.log('wrote', out.replace(root + '/', ''));
 }
+
+// Omit optional lastmod rather than labelling every rebuild as a content revision.
+const urls = paths.map(path => `  <url><loc>${esc(site.origin + path)}</loc></url>`);
+writeFileSync(join(root, 'public', 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.join('\n')}
+</urlset>
+`);
+console.log(`Generated ${pages.length + 1} service pages and ${urls.length} sitemap entries.`);

@@ -214,6 +214,14 @@ a {
 .action-line:hover {
   background: var(--glass-bg);
 }
+.decode-accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
 .decode-line {
   display: block;
 }

@@ -33,6 +33,7 @@ const chapters = [
 
 export default function ProductFilm({ onBrief }) {
   const player = useRef(null);
+  const [near, setNear] = useState(false);
   const [started, setStarted] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [buffering, setBuffering] = useState(false);
@@ -46,8 +47,17 @@ export default function ProductFilm({ onBrief }) {
       if (!entry.isIntersecting && !video.paused && !document.pictureInPictureElement)
         video.pause();
     });
+    const poster = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setNear(true);
+      poster.disconnect();
+    }, { rootMargin: '500px 0px' });
     observer.observe(video);
-    return () => observer.disconnect();
+    poster.observe(video);
+    return () => {
+      observer.disconnect();
+      poster.disconnect();
+    };
   }, []);
 
   async function play(index) {
@@ -91,7 +101,7 @@ export default function ProductFilm({ onBrief }) {
             playsInline
             preload="none"
             controls={started}
-            poster="/media/educational-erp.jpg"
+            poster={near || !('IntersectionObserver' in window) ? '/media/educational-erp.jpg' : undefined}
             src="/media/educational-erp.mp4"
             aria-label="Vebgenix Educational ERP walkthrough, silent video"
             aria-describedby="erp-transcript"

@@ -1,5 +1,6 @@
 import { useRef } from 'react';
-import { useReducedMotion, useScroll, motion } from 'framer-motion';
+import { useReducedMotion } from 'framer-motion';
+import useProgressBar from '../hooks/useProgressBar';
 import TextDecode from './TextDecode';
 
 const steps = [
@@ -29,7 +30,7 @@ const steps = [
 export default function Process() {
   const list = useRef(null);
   const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: list, offset: ['start 65%', 'end 65%'] });
+  const progress = useProgressBar('Y', { target: list, offset: ['start 65%', 'end 65%'] }, reduced);
   return (
     <section id="process" className="section-container process">
       <div className="process-title">
@@ -40,11 +41,7 @@ export default function Process() {
         </p>
       </div>
       <div className="timeline" ref={list}>
-        <motion.div
-          className="step-progress"
-          aria-hidden="true"
-          style={{ scaleY: reduced ? 1 : scrollYProgress }}
-        />
+        <div className="step-progress" ref={progress} aria-hidden="true" />
         <ol>
           {steps.map(([title, description], i) => (
             <li key={title} className="process-step reveal">

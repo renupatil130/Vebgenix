@@ -167,7 +167,6 @@
   margin-top: 6px;
 }
 .eyebrow,
-.hero-actions,
 .hero-summary,
 .hero-services li {
   animation: arrive 0.75s cubic-bezier(0.22, 0.85, 0.25, 1) backwards;
@@ -175,8 +174,12 @@
 .hero-summary {
   animation-delay: 0.28s;
 }
+/* The splash handles the fade. Keep both buttons legible as they rise. */
 .hero-actions {
-  animation-delay: 0.42s;
+  animation: actions-arrive .75s cubic-bezier(.22, .85, .25, 1) .42s backwards;
+}
+@keyframes actions-arrive {
+  from { transform: translateY(23px); }
 }
 .hero-services li {
   animation-delay: 0.58s;

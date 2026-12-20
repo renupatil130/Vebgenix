@@ -99,7 +99,7 @@ export default function Navbar({ theme, toggleTheme, onExplore, paused }) {
                   <span>{title}<small>{summary}</small></span>
                 </a>
               ))}
-              <a className="nav-all-services" href="#services" onClick={close}>
+              <a className="nav-all-services" href="/services/" onClick={close}>
                 Explore all services <Arrow />
               </a>
             </div>

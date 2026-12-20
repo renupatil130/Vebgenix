@@ -1,5 +1,6 @@
 import { Fragment, useLayoutEffect, useRef } from 'react';
 import { gsap } from 'gsap';
+import { useInView } from 'framer-motion';
 
 const symbols = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&';
 
@@ -12,7 +13,12 @@ export default function TextDecode({
 }) {
   const root = useRef(null);
 
+  // Keep offscreen headings as plain words until their animation is close.
+  const near = useInView(root, { margin: '220px 0px', once: true });
+  const split = hero || near;
+
   useLayoutEffect(() => {
+    if (!split) return;
     const el = root.current;
     const glyphs = Array.from(el.querySelectorAll('.decode-glyph'));
     const media = gsap.matchMedia();
@@ -73,21 +79,24 @@ export default function TextDecode({
       };
     });
     return () => media.revert();
-  }, [text, hero]);
+  }, [text, hero, split]);
 
+  const label = text.replaceAll('\n', ' ');
+  const heading = /^h[1-6]$/.test(Tag);
   return (
-    <Tag ref={root} className={className + ' decode'} aria-label={text.replaceAll('\n', ' ')}>
+    <Tag ref={root} className={className + ' decode'} aria-label={heading ? label : undefined}>
+      {!heading && <span className="decode-accessible">{label}</span>}
       {text.split('\n').map((line) => (
         <span className="decode-line" aria-hidden="true" key={line}>
           {line.split(' ').map((word, i) => (
             <Fragment key={i}>
               {i > 0 && ' '}
               <span className="decode-word">
-                {[...word].map((char, j) => (
+                {split ? [...word].map((char, j) => (
                   <span key={j} className="decode-glyph">
                     {char}
                   </span>
-                ))}
+                )) : word}
               </span>
             </Fragment>
           ))}

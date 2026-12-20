@@ -8,6 +8,7 @@
 - Website: https://www.vebgenix.com/
 
 ## Services
+- [Compare all services](https://www.vebgenix.com/services/)
 - [Branding & Graphic Design](https://www.vebgenix.com/services/branding-graphic-design/): logo suite, brand guide, editable templates
 - [Website & App Development](https://www.vebgenix.com/services/website-app-development/): UI/UX prototypes, web and mobile apps, API and ERP integrations
 - [Video Production & 3D](https://www.vebgenix.com/services/video-production-3d/): storyboards, video edits, 3D product visuals

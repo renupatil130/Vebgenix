@@ -102,7 +102,7 @@ const Footer = ({ paused, togglePause }) => (
     </div>
 
     <div className="footer-bottom">
-      <span>© {new Date().getFullYear()} Vebgenix · Karnataka, India</span>
+      <span>© {new Date().getFullYear()} Vebgenix · Davangere, Karnataka, India</span>
       <nav aria-label="Legal and support">
         {policies.map(({ href, title }) => <a key={href} href={href}>{title}</a>)}
       </nav>

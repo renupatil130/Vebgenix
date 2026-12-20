@@ -1,6 +1,6 @@
 # Vebgenix
 
-The company website runs on React, Vite and an Express enquiry API. This is the main Vebgenix project. The menu, service orbit and project planner all lead to sections of the same page.
+The company website runs on React, Vite and an Express enquiry API. This is the main Vebgenix project. The homepage includes the service orbit and project planner. The service menu also links to a comparison page at `/services/` and each service has a dedicated URL.
 
 ## Development
 
@@ -31,14 +31,21 @@ Copy `.env.example` to `.env` for local email delivery. Set SMTP_HOST, SMTP_PORT
 ## Build and deploy
 
 1. Run `npm run lint` and `npm run build`. The JavaScript project has no TypeScript check configured.
-2. Serve `dist/` as static files with directory indexes enabled. Route each policy URL to its own `index.html` before any fallback to the home page. `npm run preview` previews the production bundle locally.
+2. Serve `dist/` as static files with directory indexes enabled. Use each page’s directory index and return a 404 for missing pages. The Vercel configuration redirects explicit `index.html` paths to their trailing-slash URLs. `npm run preview` previews the production bundle locally.
 3. Run `node server.js` with the production mail settings. Route /api/contact to that service over the same origin. For split hosting, build with VITE_API_BASE_URL set to the API origin and set FRONTEND_ORIGIN on the server to the website origin including https.
 4. The public URL used in the metadata, sitemap and robots file is https://www.vebgenix.com. The local preview does not publish to this domain.
+
+## Search and sharing
+
+- Edit the homepage title, description and agency details in `scripts/seo.mjs`. The initial HTML and interactive FAQ use the same answers in `src/faq.js`. Keep the public Google verification tag in `index.html`.
+- Edit services in `scripts/service-pages.data.mjs`. Run `npm run pages` to regenerate the overview, service pages and sitemap for development. Commit these outputs with their source. The build also regenerates them before bundling.
+- Run `npm run seo:check` after a build to check the HTML in `dist/`. This runs automatically on production builds. It checks unique titles and summaries, canonical URLs, social tags, structured data, FAQ text, sitemap coverage, linked files and internal anchors.
+- For indexing reports, use the verified property in [Google Search Console](https://search.google.com/search-console). Check [sitemap.xml](https://www.vebgenix.com/sitemap.xml) under Sitemaps and inspect the homepage, /services/ and each service URL. Compare search clicks and impressions by query and landing page after publication. Account access is separate from the public verification tag. No analytics or advertising scripts are needed for this build.
 
 ## Policies and support
 
 - The four public documents live in `privacy-policy/`, `terms-and-conditions/`, `cookie-policy/` and `accessibility/`. Edit each folder’s HTML fragment directly. Vite uses `scripts/sitePages.js` to wrap it in a shared, printable document at development and build time. The articles work without JavaScript.
-- Page titles, links and summaries are in `src/policies.js`. If the links change, update the static fallback in `index.html` and run `npm run pages` to regenerate the service footers. Keep the revision date in the template and the routes in `public/sitemap.xml` current. The enquiry notice opens a separate tab so the draft stays in place.
+- Page titles, links and summaries are in `src/policies.js`. If the links change, run `npm run pages` to update service footers and the sitemap. Keep the revision date in the template current. The enquiry notice opens a separate tab so the draft stays in place.
 - Before publishing, confirm the business identity and privacy contact, hosting and mail providers, log and email retention, and project terms with the owner and legal adviser. Check the deployed host for cookies, injected scripts and third-party services. Revisit notices and consent controls before adding optional analytics, ads or embedded tools.
 - Selecting light mode stores only the theme under `vebgenix-theme` in per-tab session storage. Dark mode clears this key. Storage failure leaves the current page usable. No tracker or cookie consent library is installed.
 
@@ -46,9 +53,9 @@ Copy `.env.example` to `.env` for local email delivery. Set SMTP_HOST, SMTP_PORT
 
 - `src/components/ErpLink.jsx` links the featured application, Educational ERP catalogue entry and footer to [app.vebgenix.com](https://app.vebgenix.com/). The video demo stays on the company site.
 
-- Edit the six agency services in `src/services.js` and their enquiry names in `src/enquiry.js`. The navbar, service rows, footer and enquiry field share the same service IDs. Keep the matching service URLs and names in the structured data in `index.html` up to date.
+- Edit the six agency services in `src/services.js` and their enquiry names in `src/enquiry.js`. The navbar, service rows, footer and enquiry field share the same service IDs. Keep their URLs aligned with the slugs in `scripts/service-pages.data.mjs`.
 - The project planner uses `src/projectPlans.js` to pair each service with goals and deliverables or integrations. Both the planner and the enquiry form use `src/components/Dropdown.jsx`.
-- Restart the enquiry API when changing the allowed service IDs. The FAQ topics and answers live in `src/components/FAQ.jsx`. Its question buttons open independently, and answers stay open when visitors switch topics.
+- Restart the enquiry API when changing the allowed service IDs. The FAQ topics and answers live in `src/faq.js`. The question buttons in `src/components/FAQ.jsx` open independently, and answers stay open when visitors switch topics.
 
 - The hero uses a locally generated React Three Fiber model with custom geometry and shaders inspired by the LINKWORKS reference. It requires no remote film or model. Drag the rings or focus them and use the arrow keys. **Align** brings the bands into a single plane and **Release** restores their individual rotations.
 - Rendering pauses outside the viewport and when the document is hidden. CSS rings cover unavailable WebGL. **Pause** stops continuous motion. Reduced motion keeps the page readable without character scrambling or ambient loops.
