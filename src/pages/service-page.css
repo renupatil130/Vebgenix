@@ -241,7 +241,10 @@ h3 { font-size: 19px; line-height: 1.3; font-weight: 600; color: var(--text); ma
 
 @media (max-width: 760px) {
   .sp-nav { display: none; }
-  .sp-header-inner { justify-content: space-between; }
+  .sp-header-inner { height: 54px; justify-content: space-between; gap: 8px; }
+  .sp-header .sp-logo { min-height: 44px; gap: 4px; }
+  .sp-header .sp-logo img { width: 34px; height: 34px; }
+  .sp-header .sp-cta { padding: 8px 12px; white-space: nowrap; }
   .sp-footer-inner { grid-template-columns: 1fr; }
   section.sp-section { padding: 48px 0; }
 }

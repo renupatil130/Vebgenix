@@ -265,7 +265,7 @@ a {
 }
 @media (max-width: 860px) {
   :root {
-    --nav-height: 66px;
+    --nav-height: 54px;
     --page: 90%;
   }
 }

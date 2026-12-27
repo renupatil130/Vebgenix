@@ -197,10 +197,12 @@
   .policy-layout nav a[aria-current] { border-bottom-color: currentColor; }
   .policy-layout nav a[aria-current]::after { content: none; }
 }
+@media (max-width: 860px) {
+  .policy-brand { min-height: 44px; font-size: 19px; gap: 3px; }
+  .policy-brand img { width: 34px; height: 34px; }
+}
 @media (max-width: 450px) {
   .policy-header .policy-frame { gap: 8px; }
-  .policy-brand { font-size: 21px; gap: 1px; }
-  .policy-brand img { width: 39px; height: 39px; }
   .policy-back { padding: 8px 12px; gap: 5px; font-size: 14px; }
   .policy-layout h2 { gap: 10px; }
 }

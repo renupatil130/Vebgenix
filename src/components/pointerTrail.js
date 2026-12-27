@@ -1,19 +1,23 @@
 import './PointerLight.css';
 
 export function mountPointerTrail() {
-  const media = matchMedia('(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)');
+  const media = matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)');
   const canvas = document.createElement('canvas');
   canvas.className = 'pointer-light';
   canvas.setAttribute('aria-hidden', 'true');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  const points = Array.from({ length: 36 }, () => ({ x: 0, y: 0 }));
+  const makePoints = length => Array.from({ length }, () => ({ x: 0, y: 0 }));
+  const mousePoints = makePoints(36);
+  const touchPoints = makePoints(20);
+  let points = mousePoints;
+  let origin = null;
   let toX, toY, moved, heading, button;
   let vx = 0, vy = 0, last = 0, frame = 0;
 
   function start() {
-    const scale = Math.min(devicePixelRatio, 2);
+    const scale = Math.min(devicePixelRatio, points === touchPoints ? 1.5 : 2);
     canvas.width = Math.round(innerWidth * scale);
     canvas.height = Math.round(innerHeight * scale);
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
@@ -28,6 +32,7 @@ export function mountPointerTrail() {
   }
 
   function reset() {
+    origin = null;
     cancelAnimationFrame(frame);
     frame = last = 0;
     canvas.remove();
@@ -56,7 +61,8 @@ export function mountPointerTrail() {
     ctx.clearRect(0, 0, innerWidth, innerHeight);
     const light = document.documentElement.dataset.theme === 'light';
     ctx.globalCompositeOperation = light ? 'source-over' : 'lighter';
-    for (let strand = -2; strand <= 2; strand++) {
+    const radius = points === touchPoints ? 1 : 2;
+    for (let strand = -radius; strand <= radius; strand++) {
       let x = points[0].x, y = points[0].y;
       for (let i = 1; i < points.length; i++) {
         const p = points[i];
@@ -81,7 +87,8 @@ export function mountPointerTrail() {
 
   function draw(time) {
     const idle = Math.max(0, time - moved);
-    if (idle > 4200) {
+    const touch = points === touchPoints;
+    if (idle > (touch ? 720 : 4200)) {
       canvas.remove();
       frame = last = 0;
       return;
@@ -93,12 +100,41 @@ export function mountPointerTrail() {
     if (heading && idle < 1200) {
       heading.style.setProperty('--shine-x', (points[0].x - heading.getBoundingClientRect().left) + 'px');
     }
-    paint(time, Math.exp(-Math.max(0, idle - 2200) / 435));
+    paint(time, touch ? Math.exp(-idle / 165) : Math.exp(-Math.max(0, idle - 2200) / 435));
     frame = requestAnimationFrame(draw);
   }
 
+  // Native scrolling cancels touch pointers. Passive touch events keep tracking
+  // the finger without taking control of the browser's pan or zoom gestures.
+  function touchStart(event) {
+    reset();
+    if (!media.matches || event.touches.length !== 1 ||
+        event.target.closest('input, textarea, select, video, [contenteditable]')) return;
+    origin = event.touches[0];
+    points = touchPoints;
+  }
+
+  function touchMove(event) {
+    if (!origin || event.touches.length !== 1) return;
+    const finger = event.touches[0];
+    moved = performance.now();
+    if (!last) {
+      if (Math.hypot(finger.clientX - origin.clientX, finger.clientY - origin.clientY) < 6) return;
+      toX = origin.clientX;
+      toY = origin.clientY;
+      start();
+    }
+    toX = finger.clientX;
+    toY = finger.clientY;
+    origin = finger;
+    if (!frame) frame = requestAnimationFrame(draw);
+  }
+
   function move(event) {
-    if (!media.matches || event.pointerType !== 'mouse' || event.buttons ||
+    if (event.pointerType !== 'mouse') return;
+    if (points === touchPoints) reset();
+    points = mousePoints;
+    if (!media.matches || event.buttons ||
         event.target.closest('input, textarea, select')) {
       if (last || frame) reset();
       return;
@@ -124,13 +160,18 @@ export function mountPointerTrail() {
 
   const controller = new AbortController();
   const options = { signal: controller.signal, passive: true };
+  const resetMouse = () => { if (points === mousePoints) reset(); };
+  window.addEventListener('touchstart', touchStart, options);
+  window.addEventListener('touchmove', touchMove, options);
+  window.addEventListener('touchend', () => { origin = null; }, options);
+  window.addEventListener('touchcancel', reset, options);
   window.addEventListener('pointermove', move, options);
   window.addEventListener('blur', reset, options);
-  window.addEventListener('scroll', reset, options);
+  window.addEventListener('scroll', resetMouse, options);
   window.addEventListener('keydown', reset, options);
-  document.documentElement.addEventListener('pointerleave', reset, options);
-  window.addEventListener('resize', reset, options);
-  window.addEventListener('pointercancel', reset, options);
+  document.documentElement.addEventListener('pointerleave', resetMouse, options);
+  window.addEventListener('resize', () => { if (!origin) reset(); }, options);
+  window.addEventListener('pointercancel', resetMouse, options);
   media.addEventListener('change', reset, options);
   return () => {
     controller.abort();
