@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0 0 auto;
   z-index: 20;
-  background: color-mix(in srgb, var(--bg-color) 83%, transparent);
+  background: color-mix(in srgb, var(--bg-color) 95%, transparent);
   backdrop-filter: blur(22px);
   border-bottom: 1px solid var(--studio-line);
 }

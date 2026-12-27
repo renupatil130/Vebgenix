@@ -72,7 +72,7 @@ export function mountPointerTrail() {
         const phase = time * 0.0022 + strand * 1.65 + i * 0.43;
         const wave = Math.sin(phase) * (10 + strand * 3) * (0.28 + t) / Math.max(0.1, Math.hypot(dx, dy));
         const nextX = p.x - dy * wave, nextY = p.y + dx * wave;
-        ctx.globalAlpha = opacity * (1 - t) ** 2 * (strand ? 0.53 : 0.92);
+        ctx.globalAlpha = opacity * (1 - t) ** 1.7 * (strand ? 0.72 : 1);
         ctx.strokeStyle = light ? '#bc4909' : (i < 9 ? '#ffd37b' : '#ff922f');
         ctx.lineWidth = (strand ? 1.1 : 2.2) * (1 - 0.8 * t);
         ctx.beginPath();
