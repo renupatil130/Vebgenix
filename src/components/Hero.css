@@ -1,10 +1,8 @@
 .hero-container {
   position: relative;
   isolation: isolate;
-  /* The moving glow can extend past the frame. Keep focus scrolling on the page. */
   overflow: clip;
   --hero-haze: #16396a38;
-  --hero-light: #458cf83b;
   --orbit-line: var(--glass-hover-border);
   --orbit-silver: var(--silver);
   --orbit-blue: var(--blue);
@@ -14,35 +12,12 @@
 }
 :root[data-theme='light'] .hero-container {
   --hero-haze: #c1dafc73;
-  --hero-light: #5798f429;
   --studio-line: #45618761;
   --orbit-line: #415e84b3;
   --orbit-silver: #405e80;
   --orbit-blue: #1558ad;
   --orbit-stroke: 0.19;
   --wire-stroke: 0.265;
-}
-.hero-glow {
-  display: none;
-  position: absolute;
-  inset: 0 auto auto 0;
-  translate: -50% -50%;
-  width: clamp(360px, 36vw, 640px);
-  aspect-ratio: 1;
-  z-index: -1;
-  pointer-events: none;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, var(--hero-light), transparent);
-  opacity: 0;
-  transition: opacity 0.32s ease;
-}
-@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .hero-glow {
-    display: block;
-  }
-  .hero-container[data-animating='true']:hover .hero-glow[data-visible='true'] {
-    opacity: 1;
-  }
 }
 .hero-frame {
   width: var(--page);

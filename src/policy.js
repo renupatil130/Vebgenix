@@ -1,3 +1,4 @@
+import { mountPointerTrail } from './components/pointerTrail';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import { applyTheme, restoreTheme } from './theme';
 import { finishSplash } from './splash';
@@ -14,3 +15,4 @@ button.addEventListener('click', () => {
 });
 finishSplash();
 initAnalytics();
+mountPointerTrail();

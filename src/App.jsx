@@ -1,4 +1,5 @@
-import { useLayoutEffect, useState } from 'react';
+import { mountPointerTrail } from './components/pointerTrail';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import useProgressBar from './hooks/useProgressBar';
 import Hero from './components/Hero';
@@ -35,6 +36,7 @@ function App() {
   const [brief, setBrief] = useState('');
   const progress = useProgressBar('X');
   useReveal();
+  useEffect(() => paused ? undefined : mountPointerTrail(), [paused]);
 
   function togglePause() {
     setPaused((prev) => !prev);

@@ -7,22 +7,10 @@ import './Hero.css';
 
 export default function Hero({ paused, togglePause, onExplore }) {
   const root = useRef(null);
-  const glow = useRef(null);
   const [aligned, setAligned] = useState(false);
   const scene = useRingMotion(root, paused);
   const { active, ready, reduced } = scene;
   const interactive = ready && active;
-
-  function moveLight(e) {
-    if (!active || e.pointerType !== 'mouse') return;
-    const bounds = e.currentTarget.getBoundingClientRect();
-    glow.current.style.transform = `translate3d(${e.clientX - bounds.left}px, ${e.clientY - bounds.top}px, 0)`;
-    glow.current.dataset.visible = 'true';
-  }
-
-  function hideLight() {
-    glow.current.dataset.visible = 'false';
-  }
 
   return (
     <section
@@ -31,11 +19,7 @@ export default function Hero({ paused, togglePause, onExplore }) {
       className="hero-container"
       aria-label="Vebgenix"
       data-animating={active}
-      onPointerMove={moveLight}
-      onPointerLeave={hideLight}
-      onPointerCancel={hideLight}
     >
-      <div ref={glow} className="hero-glow" aria-hidden="true" />
       <div className="hero-frame">
         <HeroContent />
         <div className="ring-stage">
