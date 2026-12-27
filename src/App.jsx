@@ -107,7 +107,7 @@ function App() {
         <AppCatalogue onBrief={prepareBrief} />
         <CaseStudies />
         <TechStack />
-        <About />
+        <About paused={paused} />
         <Deliverables onBuild={prepareBrief} />
         <Process />
         <FAQ />

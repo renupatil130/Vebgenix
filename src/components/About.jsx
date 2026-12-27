@@ -1,4 +1,23 @@
 import TextDecode from './TextDecode';
+import { lazy, Suspense, useRef } from 'react';
+import useRingMotion from '../hooks/useRingMotion';
+
+const AboutRings = lazy(() => import('./AboutRings'));
+
+function FigureEight({ paused }) {
+  const root = useRef(null);
+  const { active, canRender, ready, onReady } = useRingMotion(root, paused);
+  return (
+    <div className="about-eight" ref={root} aria-hidden="true">
+      {!ready && <div className="about-eight-fallback"><i /><i /></div>}
+      {canRender && (
+        <Suspense fallback={null}>
+          <AboutRings active={active} onReady={onReady} />
+        </Suspense>
+      )}
+    </div>
+  );
+}
 
 const principles = [
   [
@@ -15,12 +34,13 @@ const principles = [
   ],
 ];
 
-export default function About() {
+export default function About({ paused }) {
   return (
     <section id="about" className="section-container about-section">
       <div className="about-intro">
         <span className="label-text">About Vebgenix</span>
         <TextDecode text={'One team for\nyour launch.'} />
+        <FigureEight paused={paused} />
         <p className="section-subheading">
           Vebgenix is a creative and digital agency based in Davangere. We work with businesses across
           Karnataka, from Bengaluru and Mysuru to Hubballi, Mangaluru and Belagavi, on brand design,
