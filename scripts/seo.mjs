@@ -7,6 +7,8 @@ export const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<
 
 export const home = {
   href: '/',
+  shareTitle: 'Vebgenix | Web & Mobile App Development',
+  shareDescription: 'We build websites, mobile apps and brand identities for businesses across Karnataka. Based in Davangere.',
   title: 'Vebgenix | Web, App & SEO Agency in Davangere, Karnataka',
   description: 'Vebgenix builds websites and mobile apps and helps Karnataka businesses reach customers through branding, SEO, video, events and PR. Based in Davangere.',
   faq: topics.flatMap(topic => topic.questions),
@@ -25,13 +27,14 @@ export const servicePath = page => `/services/${page.slug}/`;
 export const paths = ['/', directory.href, ...pages.map(servicePath), ...policies.map(p => p.href)];
 
 const base = site.origin + '/';
+const shareImage = base + 'vebgenix-share-v2.jpg';
 const agency = {
   '@type': 'Organization',
   '@id': base + '#business',
   name: 'Vebgenix',
   url: base,
   logo: base + 'logo-512.png',
-  image: base + 'og-image.jpg',
+  image: shareImage,
   email: site.email,
   telephone: site.phoneHref.slice(4),
   address: {
@@ -119,7 +122,9 @@ export function seoHead(page) {
   const url = site.origin + (page.href ?? servicePath(page));
   const title = esc(page.title);
   const description = esc(page.description);
-  const alt = 'Vebgenix logo and creative and digital services across Karnataka';
+  const shareTitle = esc(page.shareTitle ?? page.title);
+  const shareDescription = esc(page.shareDescription ?? page.description);
+  const alt = 'Vebgenix logo on navy with blue and orange rings';
   return `<title>${title}</title>
     <meta name="description" content="${description}" />
     <meta name="theme-color" content="#08111f" />
@@ -132,17 +137,19 @@ export function seoHead(page) {
     <meta property="og:site_name" content="Vebgenix" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_IN" />
-    <meta property="og:title" content="${title}" />
-    <meta property="og:description" content="${description}" />
+    <meta property="og:title" content="${shareTitle}" />
+    <meta property="og:description" content="${shareDescription}" />
     <meta property="og:url" content="${url}" />
-    <meta property="og:image" content="${base}og-image.jpg" />
+    <meta property="og:image" content="${shareImage}" />
+    <meta property="og:image:secure_url" content="${shareImage}" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="${alt}" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="${title}" />
-    <meta name="twitter:description" content="${description}" />
-    <meta name="twitter:image" content="${base}og-image.jpg" />
+    <meta name="twitter:title" content="${shareTitle}" />
+    <meta name="twitter:description" content="${shareDescription}" />
+    <meta name="twitter:image" content="${shareImage}" />
     <meta name="twitter:image:alt" content="${alt}" />
     <script type="application/ld+json">${structuredData(page, url)}</script>`;
 }

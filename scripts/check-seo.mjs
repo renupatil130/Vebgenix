@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { directory, esc, paths, servicePath } from './seo.mjs';
+import { directory, esc, home, paths, servicePath } from './seo.mjs';
 import { pages, site } from './service-pages.data.mjs';
 
 const dist = resolve(import.meta.dirname, '../dist');
@@ -41,9 +41,16 @@ for (const [path, html] of documents) {
   assert.doesNotMatch(html, /noindex|<!-- page-head -->|\/node_modules\//i);
   assert.equal(one(/<link rel="canonical" href="([^"]+)"/g), url);
   assert.equal(one(/<meta property="og:url" content="([^"]+)"/g), url);
-  assert.equal(one(/<meta property="og:title" content="([^"]+)"/g), title);
-  assert.equal(one(/<meta name="twitter:description" content="([^"]+)"/g), description);
+  const shareTitle = path === '/' ? esc(home.shareTitle) : title;
+  const shareDescription = path === '/' ? esc(home.shareDescription) : description;
+  assert.equal(one(/<meta property="og:title" content="([^"]+)"/g), shareTitle);
+  assert.equal(one(/<meta property="og:description" content="([^"]+)"/g), shareDescription);
+  assert.equal(one(/<meta name="twitter:title" content="([^"]+)"/g), shareTitle);
+  assert.equal(one(/<meta name="twitter:description" content="([^"]+)"/g), shareDescription);
   const image = new URL(one(/<meta property="og:image" content="([^"]+)"/g));
+  assert.equal(one(/<meta property="og:image:secure_url" content="([^"]+)"/g), image.href);
+  assert.equal(one(/<meta property="og:image:type" content="([^"]+)"/g), 'image/jpeg');
+  assert.equal(one(/<meta name="twitter:image" content="([^"]+)"/g), image.href);
   assert.equal(image.origin, site.origin);
   assert.ok(existsSync(file(image.pathname)), 'Social image missing on ' + path);
 
